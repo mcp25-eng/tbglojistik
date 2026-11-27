@@ -1,0 +1,17 @@
+{
+  "name": "TBG Logistics",
+  "short_name": "TBG",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbfaf7",
+  "theme_color": "#0c2340",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

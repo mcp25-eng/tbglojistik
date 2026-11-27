@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try {
+      var skipIntro = sessionStorage.getItem("tbg-intro") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (skipIntro) document.documentElement.classList.add("intro-skip");
+      else document.documentElement.classList.add("intro-on");
+    } catch (e) {}
+  </script>
+  <title>Shipment Tracking | TBG Logistics</title>
+  <meta name="description" content="Ask TBG for a status update with a file number, container, bill of lading, AWB or CMR.">
+  <link rel="canonical" href="https://tbglojistik.com/en/takip.html">
+  <link rel="alternate" hreflang="tr" href="https://tbglojistik.com/takip.html">
+  <link rel="alternate" hreflang="en" href="https://tbglojistik.com/en/takip.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tbglojistik.com/zh/takip.html">
+  <link rel="alternate" hreflang="x-default" href="https://tbglojistik.com/takip.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="TBG Logistics">
+  <meta name="theme-color" content="#0c2340">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="TBG Logistics">
+  <meta property="og:title" content="Shipment Tracking | TBG Logistics">
+  <meta property="og:description" content="Ask TBG for a status update with a file number, container, bill of lading, AWB or CMR.">
+  <meta property="og:url" content="https://tbglojistik.com/en/takip.html">
+  <meta property="og:image" content="https://tbglojistik.com/assets/img/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  
+</head>
+<body data-form-error="The form could not be sent. {message} You can call +90 535 358 90 60 or write on WhatsApp. On first setup, also check the confirmation email sent to operation@tbglojistik.com.">
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-card">
+      <img src="../assets/logo.png" alt="">
+      <i class="intro-line"></i>
+      <p>Three Bridges Global</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Yalova · Three Bridges Global</span>
+        <nav class="lang-switch" aria-label="Language"><a href="../takip.html" hreflang="tr">TR</a><a href="../en/takip.html" hreflang="en" aria-current="page">EN</a><a href="../zh/takip.html" hreflang="zh-Hans">中文</a></nav>
+        <div class="topbar-links">
+          <a href="tel:+905353589060">+90 535 358 90 60</a>
+          <a href="mailto:operation@tbglojistik.com">operation@tbglojistik.com</a>
+          <span>Weekday operations</span>
+        </div>
+      </div>
+    </div>
+    <div class="container nav-inner">
+      <a class="logo" href="index.html"><img src="../assets/logo.png" alt="TBG Logistics — Three Bridges Global" width="156" height="56"></a>
+      <a class="btn btn-orange nav-cta" href="teklif.html">Get a quote</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu" data-open="Open menu" data-close="Close menu"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="hakkimizda.html">Company</a>
+        <div class="drop">
+          <button class="drop-btn" type="button" aria-expanded="false">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="drop-panel">
+            <a class="wide" href="hizmetler.html">All services</a>
+            <a href="denizyolu.html">Ocean</a>
+            <a href="havayolu.html">Air</a>
+            <a href="karayolu.html">Road</a>
+            <a href="demiryolu.html">Rail</a>
+            <a href="depolama.html">Storage</a>
+            <a href="gumruk.html">Customs</a>
+            <a href="proje-kargo.html">Project cargo</a>
+          </div>
+        </div>
+        <a href="sektorler.html">Sectors</a>
+        <a href="hatlar.html">Lanes</a>
+        <a href="takip.html" aria-current="page">Tracking</a>
+        <a href="blog.html">Guide</a>
+        <a href="iletisim.html">Contact</a>
+        <a class="btn btn-orange nav-mobile-cta" href="teklif.html">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik">
+    
+<section class="page-hero img-sea"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Tracking</span></nav>
+  <p class="eyebrow">Tracking</p><h1>Leave the file number. We will write the status.</h1><p class="lede">There is no live-map claim. Your reference goes to operations, and the current status returns by email.</p>
+</div></section>
+<section class="section"><div class="container two-col"><div>
+  <form class="card wizard" id="track-form" data-ajax data-subject="TBG Logistics — Tracking request (EN)" data-wa-intro="Hello, I would like a shipment status.">
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="dil" value="en">
+    <div class="form-grid">
+      <label class="field">Reference type<select name="referans_tipi"><option value="TBG dosya no">TBG file no.</option><option value="Konteyner">Container</option><option value="Konşimento B/L">Bill of lading</option><option value="AWB">AWB</option><option value="CMR">CMR</option></select></label>
+      <label class="field">Number<input name="numara" required></label>
+      <label class="field">Full name<input name="ad" required></label>
+      <label class="field">Email<input type="email" name="eposta" required></label>
+      <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html">the privacy notice</a> I have read the notice.</span></label>
+    </div>
+    <p class="send-error" hidden></p>
+    <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">Ask for status</button></div>
+  </form>
+  <div class="success" hidden><h2>The query is received.</h2><p>The query was emailed and WhatsApp has opened. Press send there. Operations will write the status to the email you gave.</p><p style="margin-top:14px"><a class="btn btn-line wa-fallback" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a></p></div>
+</div>
+<aside class="card" style="padding:22px">
+  <h2 style="font-size:1.6rem">Carrier tracking</h2>
+  <p style="color:var(--muted);margin:8px 0 0">If you already have the ocean carrier’s bill of lading, you can also look on the carrier’s own page.</p>
+  <div class="track-links">
+    <a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a>
+    <a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a>
+    <a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a>
+    <a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a>
+    <a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a>
+  </div>
+</aside></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html"><img src="../assets/logo.png" alt="TBG Logistics" width="150" height="54"></a>
+        <p>Three Bridges Global. Sea, road and air on one operations desk. Headquarters: Yalova.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <a href="denizyolu.html">Ocean</a>
+        <a href="havayolu.html">Air</a>
+        <a href="karayolu.html">Road</a>
+        <a href="demiryolu.html">Rail</a>
+        <a href="depolama.html">Storage</a>
+        <a href="gumruk.html">Customs coordination</a>
+        <a href="proje-kargo.html">Project cargo</a>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <a href="hakkimizda.html">Company</a>
+        <a href="sektorler.html">Sectors</a>
+        <a href="hatlar.html">Lanes</a>
+        <a href="belgeler.html">Documents</a>
+        <a href="ornek-dosya.html">Sample file</a>
+        <a href="sss.html">Questions</a>
+        <a href="blog.html">Freight guide</a>
+        <a href="kvkk.html">Privacy</a>
+        <a href="cerez.html">Cookies</a>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <a href="tel:+905353589060">+90 535 358 90 60</a>
+        <a href="mailto:operation@tbglojistik.com">operation@tbglojistik.com</a>
+        <p>Gazi Osman Paşa Mah. Gazi Hasan Sağlık Sk. 1. Giriş No: 2/1 İç Kapı No: 7 Merkez / Yalova</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 TBG Logistics · Three Bridges Global</span>
+        <a href="teklif.html">Get a quote</a>
+      </div>
+    </div>
+  </footer>
+  <a class="wa" href="https://wa.me/905353589060?text=Hello%2C%20I%20would%20like%20information%20about%20TBG%20Logistics." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <div class="cookie" id="cookie" hidden>
+    <p>We store a required preference in your browser. Details: <a href="cerez.html">cookie policy</a>.</p>
+    <button id="cookie-ok" type="button">OK</button>
+  </div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

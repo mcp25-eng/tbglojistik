@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /tesekkurler.html
+Disallow: /404.html
+Disallow: /en/tesekkurler.html
+Disallow: /en/404.html
+Disallow: /zh/tesekkurler.html
+Disallow: /zh/404.html
+
+Sitemap: https://tbglojistik.com/sitemap.xml

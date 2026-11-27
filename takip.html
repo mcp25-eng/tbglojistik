@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try {
+      var skipIntro = sessionStorage.getItem("tbg-intro") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (skipIntro) document.documentElement.classList.add("intro-skip");
+      else document.documentElement.classList.add("intro-on");
+    } catch (e) {}
+  </script>
+  <title>Sevkiyat Takibi | TBG Logistics</title>
+  <meta name="description" content="TBG dosya numarası, konteyner, konşimento, AWB veya CMR ile sevkiyat durumu sorgulayın.">
+  <link rel="canonical" href="https://tbglojistik.com/takip.html">
+  <link rel="alternate" hreflang="tr" href="https://tbglojistik.com/takip.html">
+  <link rel="alternate" hreflang="en" href="https://tbglojistik.com/en/takip.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tbglojistik.com/zh/takip.html">
+  <link rel="alternate" hreflang="x-default" href="https://tbglojistik.com/takip.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="TBG Logistics">
+  <meta name="theme-color" content="#0c2340">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="TBG Logistics">
+  <meta property="og:title" content="Sevkiyat Takibi | TBG Logistics">
+  <meta property="og:description" content="TBG dosya numarası, konteyner, konşimento, AWB veya CMR ile sevkiyat durumu sorgulayın.">
+  <meta property="og:url" content="https://tbglojistik.com/takip.html">
+  <meta property="og:image" content="https://tbglojistik.com/assets/img/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body data-form-error="Form şu an iletilemedi. {message} Dilerseniz +90 535 358 90 60 numarasını arayın ya da WhatsApp’tan yazın. İlk kurulumda operation@tbglojistik.com adresine gelen onay postasını da kontrol edin.">
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-card">
+      <img src="assets/logo.png" alt="">
+      <i class="intro-line"></i>
+      <p>Three Bridges Global</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Yalova · Three Bridges Global</span>
+        <nav class="lang-switch" aria-label="Dil"><a href="takip.html" hreflang="tr" aria-current="page">TR</a><a href="en/takip.html" hreflang="en">EN</a><a href="zh/takip.html" hreflang="zh-Hans">中文</a></nav>
+        <div class="topbar-links">
+          <a href="tel:+905353589060">+90 535 358 90 60</a>
+          <a href="mailto:operation@tbglojistik.com">operation@tbglojistik.com</a>
+          <span>Hafta içi operasyon</span>
+        </div>
+      </div>
+    </div>
+    <div class="container nav-inner">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="TBG Logistics — Three Bridges Global" width="156" height="56"></a>
+      <a class="btn btn-orange nav-cta" href="teklif.html">Teklif Al</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç" data-open="Menüyü aç" data-close="Menüyü kapat"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hakkimizda.html">Kurumsal</a>
+        <div class="drop">
+          <button class="drop-btn" type="button" aria-expanded="false">Hizmetler <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="drop-panel">
+            <a class="wide" href="hizmetler.html">Tüm hizmetler</a>
+            <a href="denizyolu.html">Denizyolu</a>
+            <a href="havayolu.html">Havayolu</a>
+            <a href="karayolu.html">Karayolu</a>
+            <a href="demiryolu.html">Demiryolu</a>
+            <a href="depolama.html">Depolama</a>
+            <a href="gumruk.html">Gümrük</a>
+            <a href="proje-kargo.html">Proje kargo</a>
+          </div>
+        </div>
+        <a href="sektorler.html">Sektörler</a>
+        <a href="hatlar.html">Hatlar</a>
+        <a href="takip.html" aria-current="page">Takip</a>
+        <a href="blog.html">Rehber</a>
+        <a href="iletisim.html">İletişim</a>
+        <a class="btn btn-orange nav-mobile-cta" href="teklif.html">Teklif Al</a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik">
+    
+<section class="page-hero img-sea"><div class="container">
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="index.html">Ana Sayfa</a><span aria-hidden="true">/</span><span>Takip</span></nav>
+  <p class="eyebrow">Takip</p><h1>Dosya numarasını bırakın, durumu yazalım.</h1><p class="lede">Canlı harita iddiası yok. Referansınız operasyona gider, güncel durum e-postanıza döner.</p>
+</div></section>
+<section class="section"><div class="container two-col"><div>
+  <form class="card wizard" id="track-form" data-ajax data-subject="TBG Lojistik — Sevkiyat takip talebi" data-wa-intro="Merhaba, sevkiyat durumu sormak istiyorum.">
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="dil" value="tr">
+    <div class="form-grid">
+      <label class="field">Referans tipi<select name="referans_tipi"><option value="TBG dosya no">TBG dosya no</option><option value="Konteyner">Konteyner</option><option value="Konşimento B/L">Konşimento B/L</option><option value="AWB">AWB</option><option value="CMR">CMR</option></select></label>
+      <label class="field">Numara<input name="numara" required></label>
+      <label class="field">Ad soyad<input name="ad" required></label>
+      <label class="field">E-posta<input type="email" name="eposta" required></label>
+      <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html">Aydınlatma metnini</a> okudum.</span></label>
+    </div>
+    <p class="send-error" hidden></p>
+    <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">Durumu sor</button></div>
+  </form>
+  <div class="success" hidden><h2>Sorgu alındı.</h2><p>Sorgu e-postaya iletildi ve WhatsApp açıldı. WhatsApp’ta gönder’e basın. Operasyon, belirttiğiniz e-posta adresine durum yazar.</p><p style="margin-top:14px"><a class="btn btn-line wa-fallback" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">WhatsApp’ta gönder</a></p></div>
+</div>
+<aside class="card" style="padding:22px">
+  <h2 style="font-size:1.6rem">Hat takibi</h2>
+  <p style="color:var(--muted);margin:8px 0 0">Elinizde armatör konşimentosu varsa hatın kendi sayfasından da bakabilirsiniz.</p>
+  <div class="track-links">
+    <a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a>
+    <a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a>
+    <a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a>
+    <a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a>
+    <a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a>
+  </div>
+</aside></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html"><img src="assets/logo.png" alt="TBG Logistics" width="150" height="54"></a>
+        <p>Three Bridges Global. Deniz, kara ve hava aynı operasyon masasında. Merkez: Yalova.</p>
+      </div>
+      <div>
+        <h2>Hizmetler</h2>
+        <a href="denizyolu.html">Denizyolu</a>
+        <a href="havayolu.html">Havayolu</a>
+        <a href="karayolu.html">Karayolu</a>
+        <a href="demiryolu.html">Demiryolu</a>
+        <a href="depolama.html">Depolama</a>
+        <a href="gumruk.html">Gümrük koordinasyonu</a>
+        <a href="proje-kargo.html">Proje kargo</a>
+      </div>
+      <div>
+        <h2>Kurumsal</h2>
+        <a href="hakkimizda.html">Kurumsal</a>
+        <a href="sektorler.html">Sektörler</a>
+        <a href="hatlar.html">Hatlar</a>
+        <a href="belgeler.html">Belge listesi</a>
+        <a href="ornek-dosya.html">Örnek dosya</a>
+        <a href="sss.html">Sık sorulanlar</a>
+        <a href="blog.html">Lojistik rehberi</a>
+        <a href="kvkk.html">KVKK</a>
+        <a href="cerez.html">Çerez politikası</a>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <a href="tel:+905353589060">+90 535 358 90 60</a>
+        <a href="mailto:operation@tbglojistik.com">operation@tbglojistik.com</a>
+        <p>Gazi Osman Paşa Mah. Gazi Hasan Sağlık Sk. 1. Giriş No: 2/1 İç Kapı No: 7 Merkez / Yalova</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 TBG Logistics · Three Bridges Global</span>
+        <a href="teklif.html">Teklif Al</a>
+      </div>
+    </div>
+  </footer>
+  <a class="wa" href="https://wa.me/905353589060?text=Merhaba%2C%20TBG%20Lojistik%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <div class="cookie" id="cookie" hidden>
+    <p>Site deneyimi için zorunlu çerez kullanırız. Ayrıntı için <a href="cerez.html">çerez politikası</a>.</p>
+    <button id="cookie-ok" type="button">Tamam</button>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

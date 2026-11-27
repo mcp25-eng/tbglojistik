@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try {
+      var skipIntro = sessionStorage.getItem("tbg-intro") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (skipIntro) document.documentElement.classList.add("intro-skip");
+      else document.documentElement.classList.add("intro-on");
+    } catch (e) {}
+  </script>
+  <title>TBG Logistics | Deniz, Kara ve Hava Taşımacılığı</title>
+  <meta name="description" content="Yalova merkezli TBG Logistics; deniz, kara, hava ve demiryolu taşımacılığını gümrük koordinasyonuyla tek operasyon masasında yönetir.">
+  <link rel="canonical" href="https://tbglojistik.com/">
+  <link rel="alternate" hreflang="tr" href="https://tbglojistik.com/">
+  <link rel="alternate" hreflang="en" href="https://tbglojistik.com/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tbglojistik.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tbglojistik.com/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="TBG Logistics">
+  <meta name="theme-color" content="#0c2340">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="TBG Logistics">
+  <meta property="og:title" content="TBG Logistics | Deniz, Kara ve Hava Taşımacılığı">
+  <meta property="og:description" content="Yalova merkezli TBG Logistics; deniz, kara, hava ve demiryolu taşımacılığını gümrük koordinasyonuyla tek operasyon masasında yönetir.">
+  <meta property="og:url" content="https://tbglojistik.com/">
+  <meta property="og:image" content="https://tbglojistik.com/assets/img/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","LocalBusiness"],"name":"TBG Logistics","alternateName":"Three Bridges Global","url":"https://tbglojistik.com/","logo":"https://tbglojistik.com/assets/logo.png","image":"https://tbglojistik.com/assets/img/hero.jpg","email":"operation@tbglojistik.com","telephone":"+905353589060","address":{"@type":"PostalAddress","streetAddress":"Gazi Osman Paşa Mah. Gazi Hasan Sağlık Sk. 1. Giriş No: 2/1 İç Kapı No: 7","addressLocality":"Yalova","addressRegion":"Yalova","addressCountry":"TR"},"areaServed":"Worldwide","description":"Yalova merkezli uluslararası deniz, kara, hava ve demiryolu taşımacılığı operasyonu."}</script>
+</head>
+<body data-form-error="Form şu an iletilemedi. {message} Dilerseniz +90 535 358 90 60 numarasını arayın ya da WhatsApp’tan yazın. İlk kurulumda operation@tbglojistik.com adresine gelen onay postasını da kontrol edin.">
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-card">
+      <img src="assets/logo.png" alt="">
+      <i class="intro-line"></i>
+      <p>Three Bridges Global</p>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span>Yalova · Three Bridges Global</span>
+        <nav class="lang-switch" aria-label="Dil"><a href="index.html" hreflang="tr" aria-current="page">TR</a><a href="en/index.html" hreflang="en">EN</a><a href="zh/index.html" hreflang="zh-Hans">中文</a></nav>
+        <div class="topbar-links">
+          <a href="tel:+905353589060">+90 535 358 90 60</a>
+          <a href="mailto:operation@tbglojistik.com">operation@tbglojistik.com</a>
+          <span>Hafta içi operasyon</span>
+        </div>
+      </div>
+    </div>
+    <div class="container nav-inner">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="TBG Logistics — Three Bridges Global" width="156" height="56"></a>
+      <a class="btn btn-orange nav-cta" href="teklif.html">Teklif Al</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç" data-open="Menüyü aç" data-close="Menüyü kapat"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="index.html" aria-current="page">Ana Sayfa</a>
+        <a href="hakkimizda.html">Kurumsal</a>
+        <div class="drop">
+          <button class="drop-btn" type="button" aria-expanded="false">Hizmetler <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="drop-panel">
+            <a class="wide" href="hizmetler.html">Tüm hizmetler</a>
+            <a href="denizyolu.html">Denizyolu</a>
+            <a href="havayolu.html">Havayolu</a>
+            <a href="karayolu.html">Karayolu</a>
+            <a href="demiryolu.html">Demiryolu</a>
+            <a href="depolama.html">Depolama</a>
+            <a href="gumruk.html">Gümrük</a>
+            <a href="proje-kargo.html">Proje kargo</a>
+          </div>
+        </div>
+        <a href="sektorler.html">Sektörler</a>
+        <a href="hatlar.html">Hatlar</a>
+        <a href="takip.html">Takip</a>
+        <a href="blog.html">Rehber</a>
+        <a href="iletisim.html">İletişim</a>
+        <a class="btn btn-orange nav-mobile-cta" href="teklif.html">Teklif Al</a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik">
+    
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Three Bridges Global · Yalova</p>
+      <h1>Üç köprü.<br>Tek operasyon.<br><em>Küresel teslimat.</em></h1>
+      <p class="lede">TBG Logistics; deniz, kara ve havayı aynı dosyada yönetir. Marmara liman kuşağından çıkan yük, gümrük koordinasyonu ve kapı teslim ile tek muhatapta ilerler.</p>
+      <div class="hero-actions">
+        <a class="btn btn-orange" href="teklif.html">Navlun teklifi al</a>
+        <a class="btn btn-ghost" href="takip.html">Sevkiyat takibi</a>
+      </div>
+      <div class="hero-metrics">
+        <div><strong>04</strong><span>taşıma hattı</span></div><div><strong>01</strong><span>operasyon masası</span></div><div><strong>Kapı</strong><span>teslim planı</span></div>
+      </div>
+    </div>
+    <form class="quote-card" id="home-quote" action="teklif.html" method="get">
+      <p class="eyebrow">Talep</p>
+      <h2>Hattı seçin, gerisini operasyon tamamlasın.</h2>
+      <div class="stack">
+        <label class="field">Taşıma modu
+          <select name="mod">
+            <option value="Deniz FCL">Deniz FCL</option><option value="Deniz LCL">Deniz LCL</option><option value="Havayolu">Havayolu</option><option value="Kara FTL">Kara FTL</option><option value="Kara LTL">Kara LTL</option><option value="Demiryolu">Demiryolu</option><option value="Proje kargo">Proje kargo</option>
+          </select>
+        </label>
+        <label class="field">Yükleme yeri<input name="yukleme" placeholder="Şehir, liman veya havalimanı" required></label>
+        <label class="field">Teslim yeri<input name="teslim" placeholder="Şehir, liman veya havalimanı" required></label>
+        <button class="btn btn-orange" type="submit">Teklife devam et</button>
+        <a class="btn btn-line" data-wa-form="#home-quote" data-wa-intro="Merhaba, navlun teklifi istiyorum." data-wa-rows="Mod=mod;Yükleme=yukleme;Teslim=teslim" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">WhatsApp ile yaz</a>
+      </div>
+      <p class="fine">Anlık fiyat motoru yok. Navlun ve yerel masraflar kalem kalem yazılı iletilir.</p>
+    </form>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><p>Yalova · Gemlik · Ambarlı · İstanbul · Kocaeli · Mersin · İzmir · Hamburg · Rotterdam · Pire · Shanghai · Ningbo · Busan · Jebel Ali · New York ·  </p><p>Yalova · Gemlik · Ambarlı · İstanbul · Kocaeli · Mersin · İzmir · Hamburg · Rotterdam · Pire · Shanghai · Ningbo · Busan · Jebel Ali · New York ·  </p></div></div>
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">01 — Marka</p><h2>Adımızdaki üç köprü, üç taşıma hattıdır.</h2><p>Merkez Yalova’da; Gemlik, Ambarlı ve İstanbul hatlarının kıyısında. Yükünüzün ölçüsü, süresi ve teslim şekline göre hattı seçer, gerektiğinde hatları birbirine bağlarız.</p></div>
+    <div class="bridge-grid">
+      <article class="bridge navy reveal"><i class="bar"></i><h3>Deniz köprüsü</h3><p>FCL ve LCL konteyner, liman işlemleri, konşimento ve acente ağı üzerinden okyanus hatları.</p></article><article class="bridge sand reveal"><i class="bar"></i><h3>Kara köprüsü</h3><p>Komple ve parsiyel araç, Marmara çıkışı, Avrupa ve yakın coğrafyaya kapıdan kapıya plan.</p></article><article class="bridge orange reveal"><i class="bar"></i><h3>Hava köprüsü</h3><p>Acil, numunelik ve yüksek değerli yükler için havayolu, AWB ve kısa transit.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">02 — Hizmetler</p><h2>Taşıma, belge ve teslim tek planda.</h2><p>Modlar ayrı sayfalarda durur; operasyon ise tek masada yürür.</p></div>
+    <div class="bento">
+      <a class="svc tall" href="denizyolu.html"><img src="assets/img/sea.jpg" alt=""><div><span>01</span><h3>Denizyolu</h3><p>FCL, LCL ve liman operasyonu.</p></div></a><a class="svc " href="havayolu.html"><img src="assets/img/air.jpg" alt=""><div><span>02</span><h3>Havayolu</h3><p>Acil ve değerli kargo.</p></div></a><a class="svc " href="karayolu.html"><img src="assets/img/road.jpg" alt=""><div><span>03</span><h3>Karayolu</h3><p>FTL, LTL, kapı teslim.</p></div></a><a class="svc " href="demiryolu.html"><img src="assets/img/rail.jpg" alt=""><div><span>04</span><h3>Demiryolu</h3><p>Hacimli yük, düşük karbon.</p></div></a><a class="svc " href="depolama.html"><img src="assets/img/warehouse.jpg" alt=""><div><span>05</span><h3>Depolama</h3><p>Bekleme, elleçleme, dağıtım.</p></div></a><a class="svc wide" href="gumruk.html"><img src="assets/img/docs.jpg" alt=""><div><span>06</span><h3>Gümrük koordinasyonu</h3><p>Özet beyan, transit ve belge akışı taşıma planıyla birlikte.</p></div></a><a class="svc " href="proje-kargo.html"><img src="assets/img/project.jpg" alt=""><div><span>07</span><h3>Proje kargo</h3><p>Gabari dışı ve ağır yük.</p></div></a>
+    </div>
+  </div>
+</section>
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">03 — Süreç</p><h2>Bir dosya altı duraktan geçer.</h2></div>
+    <div class="steps">
+      <article class="step"><div class="num">01</div><h3>Talep</h3><p>Yük, güzergâh ve teslim şeklini paylaşırsınız.</p></article><article class="step"><div class="num">02</div><h3>Teklif</h3><p>Navlun ve yerel kalemler yazılı gelir.</p></article><article class="step"><div class="num">03</div><h3>Belge</h3><p>Fatura, çeki listesi, talimat ve gerekli beyanlar hizalanır.</p></article><article class="step"><div class="num">04</div><h3>Yükleme</h3><p>Araç, konteyner veya uçuş rezervasyonu yapılır.</p></article><article class="step"><div class="num">05</div><h3>Takip</h3><p>Dosya numaranızla durum operasyondan sorulur.</p></article><article class="step"><div class="num">06</div><h3>Teslim</h3><p>Varış, gümrük çıkışı ve kapı teslim kapanır.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section lux">
+  <div class="container desk-grid">
+    <div class="reveal"><p class="eyebrow">04 — Dijital masa</p><h2>Tek ekrandan talep, takip ve belge.</h2><p class="lede" style="margin-top:12px">Fiyat uydurulmaz; seçenekler yazılır, dosya tek numarada izlenir.</p></div>
+    <div class="desk-list"><article class="desk-card"><h3>Yazılı teklif</h3><p>Mod, transit ve yerel masraflar ayrı satırlarda.</p></article><article class="desk-card"><h3>Dosya takibi</h3><p>TBG referansı, konteyner, B/L, AWB veya CMR ile sorgulama.</p></article><article class="desk-card"><h3>Belge düzeni</h3><p>Konşimento, çeki listesi ve talimat aynı yazışmada.</p></article><article class="desk-card"><h3>Tek muhatap</h3><p>Sevkiyat boyunca aynı operasyon adresi: operation@tbglojistik.com</p></article></div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">05 — Hatlar</p><h2>Sık sorulan üç koridor.</h2><p>Süre, seçilen servise göre teklifte yazılır. Sabit gün vaadi yoktur.</p></div>
+    <div class="cards-3">
+      <a class="post-card" href="hat-gemlik-hamburg.html"><img src="assets/img/sea.jpg" alt=""><span>Kuzey Avrupa</span><h3>Gemlik — Hamburg</h3><p>FCL çıkış, karayolu yedek. Süre servise bağlıdır.</p></a><a class="post-card" href="hat-ambarli-sanghay.html"><img src="assets/img/ship.jpg" alt=""><span>Uzak Doğu</span><h3>Ambarlı — Şanghay</h3><p>İthalat ve ihracat. Liman, teklifte adıyla yazılır.</p></a><a class="post-card" href="hat-istanbul-rotterdam.html"><img src="assets/img/road.jpg" alt=""><span>Kuzey Denizi</span><h3>İstanbul — Rotterdam</h3><p>Deniz ana hat, kara ve hava yedek.</p></a>
+    </div>
+    <p style="margin-top:18px"><a class="btn btn-line" href="hatlar.html">Hatları incele</a></p>
+  </div>
+</section>
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">06 — Hazırlık</p><h2>Tekliften önce üç kısa durak.</h2></div>
+    <div class="why-grid">
+      <a class="why" href="belgeler.html"><h3>Belge listesi</h3><p>Fatura, çeki listesi ve talimat yüklemeden önce kapanır.</p></a><a class="why" href="ornek-dosya.html"><h3>Örnek dosya</h3><p>Gerçek müşteri değildir. Gemlik–Hamburg akışının altı adımı.</p></a><a class="why" href="teklif.html"><h3>Yazılı teklif</h3><p>Kalemler e-postayla gelir. İsterseniz aynı özeti WhatsApp’a da yazın.</p></a>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">07 — Sektörler</p><h2>Marmara sanayisinden çıkan yüke göre plan.</h2></div>
+    <div class="sector-grid"><article class="sector"><strong>Otomotiv</strong><p>Parça ve yan sanayi sevkiyatı, zamanı belli kapı teslim.</p></article><article class="sector"><strong>Makine</strong><p>Ağır ve gabari dışı ekipman için proje planı.</p></article><article class="sector"><strong>Tekstil</strong><p>Askılı ve kolili hazır giyim, Avrupa çıkışları.</p></article><article class="sector"><strong>Gıda</strong><p>Isı hassas yüklerde reefer ve süre planı.</p></article><article class="sector"><strong>Kimya</strong><p>Tehlikeli yüklerde evrak ve uygun ekipman koordinasyonu.</p></article><article class="sector"><strong>Elektronik</strong><p>Yüksek değerli eşyada hava ve sigorta seçeneği.</p></article><article class="sector"><strong>Perakende</strong><p>Parsiyel deniz ve kara, depo aktarmalı dağıtım.</p></article><article class="sector"><strong>İnşaat</strong><p>Şantiye teslimi ve parça parça sevkiyat.</p></article></div>
+    <p style="margin-top:18px"><a class="btn btn-line" href="sektorler.html">Sektörleri incele</a></p>
+  </div>
+</section>
+<section class="section" style="background:#fff">
+  <div class="container split">
+    <img src="assets/img/port.jpg" alt="Limanda üst üste konteynerler" width="800" height="520">
+    <div>
+      <p class="eyebrow">08 — Neden TBG</p>
+      <h2>Taşıyan ekip ile yazışan ekip aynıdır.</h2>
+      <ul class="check"><li>Her dosyada tek operasyon adresi, santral labirenti yok.</li><li>Navlun ve yerel masraf teklifte ayrılır.</li><li>Belge listesi yükleme gününden önce netleşir.</li><li>Gemlik, Ambarlı ve İstanbul hatlarına yakın masa.</li><li>Acente ağıyla Avrupa, Asya, Orta Doğu ve Amerika koridorları.</li></ul>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">09 — Sorular</p><h2>Tekliften teslimata kısa yanıtlar.</h2></div>
+    <div class="faq">
+      <div class="acc"><button type="button" aria-expanded="false">Teklif için hangi bilgiler gerekir?</button><div class="panel-a" hidden>Malın cinsi, brüt ağırlık, mümkünse hacim ve kap adedi, yükleme yeri, teslim yeri, Incoterms ve hazır olma tarihi. Eksik ölçü varsa operasyon tamamlamak için yazar.</div></div><div class="acc"><button type="button" aria-expanded="false">Ne kadar sürede dönüş alırım?</button><div class="panel-a" hidden>Talepler iş günü içinde okunur. Aynı gün yazılı teklif hedeflenir. Hat teyidi gerektiren proje yüklerinde süre, ekipman uygunluğuna bağlı olarak uzayabilir.</div></div><div class="acc"><button type="button" aria-expanded="false">FCL ve LCL farkı nedir?</button><div class="panel-a" hidden>FCL’de konteyner sevkiyatınıza ayrılır. LCL’de yükünüz başka yüklerle konsolide edilir. Küçük hacimde LCL, konteyneri dolduran yükte FCL çoğu zaman daha düzenlidir.</div></div><div class="acc"><button type="button" aria-expanded="false">Kapıdan kapıya çalışıyor musunuz?</button><div class="panel-a" hidden>Evet, teslim şekli uygunsa iç taşıma teklife yazılır. EXW, FCA, DAP veya DDP gibi terimler bu sınırın neresi olduğunu belirler.</div></div>
+    </div>
+    <p style="margin-top:16px"><a class="btn btn-line" href="sss.html">Tüm sorular</a></p>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">10 — Rehber</p><h2>Karar vermeden önce okunan notlar.</h2></div>
+    <div class="cards-3">
+      <a class="post-card" href="blog-fcl-lcl.html"><img src="assets/img/sea.jpg" alt=""><span>Deniz</span><h3>FCL ve LCL ne zaman ayrılır?</h3><p>Hacim, elleçleme ve varış masrafı aynı anda düşünülür.</p></a><a class="post-card" href="blog-incoterms.html"><img src="assets/img/docs.jpg" alt=""><span>Ticaret</span><h3>Incoterms 2020, navlunu kim öder?</h3><p>Teslim şekli teklifin sınırını belirler.</p></a><a class="post-card" href="blog-ozet-beyan.html"><img src="assets/img/port.jpg" alt=""><span>Gümrük</span><h3>Özet beyan gecikirse ne olur?</h3><p>Beyan, taşıma takviminden ayrı düşünülmez.</p></a>
+    </div>
+  </div>
+</section>
+<section class="cta-band"><div class="container cta-inner"><div><p class="eyebrow">Operasyon masası</p><h2>Yükü anlatın, hattı birlikte kuralım.</h2><p>Yazılı teklif iş günü içinde operation@tbglojistik.com üzerinden döner. Acil yüklerde telefon ve WhatsApp hattı açıktır.</p></div><a class="btn btn-orange" href="teklif.html">Teklif Al</a></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html"><img src="assets/logo.png" alt="TBG Logistics" width="150" height="54"></a>
+        <p>Three Bridges Global. Deniz, kara ve hava aynı operasyon masasında. Merkez: Yalova.</p>
+      </div>
+      <div>
+        <h2>Hizmetler</h2>
+        <a href="denizyolu.html">Denizyolu</a>
+        <a href="havayolu.html">Havayolu</a>
+        <a href="karayolu.html">Karayolu</a>
+        <a href="demiryolu.html">Demiryolu</a>
+        <a href="depolama.html">Depolama</a>
+        <a href="gumruk.html">Gümrük koordinasyonu</a>
+        <a href="proje-kargo.html">Proje kargo</a>
+      </div>
+      <div>
+        <h2>Kurumsal</h2>
+        <a href="hakkimizda.html">Kurumsal</a>
+        <a href="sektorler.html">Sektörler</a>
+        <a href="hatlar.html">Hatlar</a>
+        <a href="belgeler.html">Belge listesi</a>
+        <a href="ornek-dosya.html">Örnek dosya</a>
+        <a href="sss.html">Sık sorulanlar</a>
+        <a href="blog.html">Lojistik rehberi</a>
+        <a href="kvkk.html">KVKK</a>
+        <a href="cerez.html">Çerez politikası</a>
+      </div>
+      <div>
+        <h2>İletişim</h2>
+        <a href="tel:+905353589060">+90 535 358 90 60</a>
+        <a href="mailto:operation@tbglojistik.com">operation@tbglojistik.com</a>
+        <p>Gazi Osman Paşa Mah. Gazi Hasan Sağlık Sk. 1. Giriş No: 2/1 İç Kapı No: 7 Merkez / Yalova</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 TBG Logistics · Three Bridges Global</span>
+        <a href="teklif.html">Teklif Al</a>
+      </div>
+    </div>
+  </footer>
+  <a class="wa" href="https://wa.me/905353589060?text=Merhaba%2C%20TBG%20Lojistik%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <div class="cookie" id="cookie" hidden>
+    <p>Site deneyimi için zorunlu çerez kullanırız. Ayrıntı için <a href="cerez.html">çerez politikası</a>.</p>
+    <button id="cookie-ok" type="button">Tamam</button>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
