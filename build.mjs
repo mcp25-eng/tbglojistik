@@ -5,9 +5,8 @@ import en from "./lang/en.mjs";
 import zh from "./lang/zh.mjs";
 
 const SITE = "https://tbglojistik.com";
-const phone = "+90 535 358 90 60";
-const phoneHref = "+905353589060";
 const mail = "operation@tbglojistik.com";
+const legalName = "TBG LOJİSTİK TİCARET LİMİTED ŞİRKETİ";
 const address = "Gazi Osman Paşa Mah. Gazi Hasan Sağlık Sk. 1. Giriş No: 2/1 İç Kapı No: 7 Merkez / Yalova";
 const languages = [tr, en, zh];
 const INCO = ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"];
@@ -55,7 +54,7 @@ function crumbs(items, label) {
   return `<nav class="crumbs" aria-label="${attr(label)}">${items.map((item) => item.href ? `<a href="${item.href}">${esc(item.label)}</a>` : `<span>${esc(item.label)}</span>`).join('<span aria-hidden="true">/</span>')}</nav>`;
 }
 function cta(L) {
-  return `<section class="cta-band"><div class="container cta-inner"><div><p class="eyebrow">${esc(L.ui.ctaEyebrow)}</p><h2>${esc(L.ui.ctaTitle)}</h2><p>${esc(L.ui.ctaText)}</p></div><a class="btn btn-orange" href="teklif.html">${esc(L.ui.quote)}</a></div></section>`;
+  return `<section class="cta-band"><div class="container cta-inner"><div><p class="eyebrow">${esc(L.ui.ctaEyebrow)}</p><h2>${esc(L.ui.ctaTitle)}</h2><p>${esc(L.ui.ctaText)}</p></div><div class="cta-actions"><a class="btn btn-orange" href="teklif.html">${esc(L.home.quoteBtn)}</a><a class="btn btn-line" href="iletisim.html">${esc(L.ui.contact)}</a></div></div></section>`;
 }
 function blocks(list) {
   return list.map((b) => b.h ? `<h2>${esc(b.h)}</h2>` : `<p>${esc(b.p)}</p>`).join("");
@@ -73,12 +72,12 @@ function orgLd(lang) {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
     name: "TBG Logistics",
+    legalName,
     alternateName: "Three Bridges Global",
     url: locOf(lang, "index.html"),
     logo: SITE + "/assets/logo.png",
     image: SITE + "/assets/img/hero.jpg",
     email: mail,
-    telephone: phoneHref,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Gazi Osman Paşa Mah. Gazi Hasan Sağlık Sk. 1. Giriş No: 2/1 İç Kapı No: 7",
@@ -115,7 +114,6 @@ function layout(lang, page) {
     const current = item.id === lang.id ? ' aria-current="page"' : "";
     return `<a href="${hrefTo(lang, item, page.file)}" hreflang="${item.htmlLang}"${current}>${esc(item.ui.short)}</a>`;
   }).join("");
-  const wa = "https://wa.me/905353589060?text=" + encodeURIComponent(ui.waHello);
   return `<!DOCTYPE html>
 <html lang="${lang.htmlLang}">
 <head>
@@ -156,9 +154,7 @@ function layout(lang, page) {
 <body data-form-error="${attr(ui.formError)}">
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro-card">
-      <img src="${A}assets/logo.png" alt="">
-      <i class="intro-line"></i>
-      <p>Three Bridges Global</p>
+      <img src="${A}assets/logo.png" alt="TBG Lojistik — Three Bridges Global">
     </div>
   </div>
   <header class="site-header">
@@ -167,14 +163,13 @@ function layout(lang, page) {
         <span>${esc(ui.brandBar)}</span>
         <nav class="lang-switch" aria-label="${attr(ui.language)}">${langs}</nav>
         <div class="topbar-links">
-          <a href="tel:${phoneHref}">${phone}</a>
           <a href="mailto:${mail}">${mail}</a>
           <span>${esc(ui.hours)}</span>
         </div>
       </div>
     </div>
     <div class="container nav-inner">
-      <a class="logo" href="index.html"><img src="${A}assets/logo.png" alt="TBG Logistics — Three Bridges Global" width="156" height="56"></a>
+      <a class="logo" href="index.html"><img src="${A}assets/logo.png" alt="TBG Lojistik — Three Bridges Global" width="848" height="292"></a>
       <a class="btn btn-orange nav-cta" href="teklif.html">${esc(ui.quote)}</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${attr(ui.menuOpen)}" data-open="${attr(ui.menuOpen)}" data-close="${attr(ui.menuClose)}"><span></span><span></span><span></span></button>
       <nav class="nav" id="nav" aria-label="${attr(ui.menu)}">
@@ -208,7 +203,7 @@ function layout(lang, page) {
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html"><img src="${A}assets/logo.png" alt="TBG Logistics" width="150" height="54"></a>
+        <a href="index.html"><img src="${A}assets/logo.png" alt="TBG Lojistik" width="848" height="292"></a>
         <p>${esc(ui.footerBlurb)}</p>
       </div>
       <div>
@@ -235,7 +230,6 @@ function layout(lang, page) {
       </div>
       <div>
         <h2>${esc(ui.footerContact)}</h2>
-        <a href="tel:${phoneHref}">${phone}</a>
         <a href="mailto:${mail}">${mail}</a>
         <p>${esc(address)}</p>
       </div>
@@ -247,7 +241,6 @@ function layout(lang, page) {
       </div>
     </div>
   </footer>
-  <a class="wa" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   <div class="cookie" id="cookie" hidden>
     <p>${esc(ui.cookieBefore)} <a href="cerez.html">${esc(ui.cookieLink)}</a>${esc(ui.cookieAfter)}</p>
     <button id="cookie-ok" type="button">${esc(ui.cookieOk)}</button>
@@ -262,20 +255,23 @@ function home(L) {
   const A = assetOf(L);
   const h = L.home;
   const cards = [
-    ["denizyolu.html", "sea.jpg", "tall"],
-    ["havayolu.html", "air.jpg", ""],
-    ["karayolu.html", "road.jpg", ""],
-    ["demiryolu.html", "rail.jpg", ""],
-    ["depolama.html", "warehouse.jpg", ""],
-    ["gumruk.html", "docs.jpg", "wide"],
-    ["proje-kargo.html", "project.jpg", ""]
+    ["karayolu.html", "road.jpg"],
+    ["karayolu.html", "port.jpg"],
+    ["denizyolu.html", "sea.jpg"],
+    ["havayolu.html", "air.jpg"],
+    ["demiryolu.html", "rail.jpg"],
+    ["proje-kargo.html", "project.jpg"],
+    ["karayolu.html", "ship.jpg"],
+    ["depolama.html", "warehouse.jpg"],
+    ["hizmetler.html", "docs.jpg"],
+    ["gumruk.html", "docs.jpg"]
   ];
   return `
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">${esc(h.eyebrow)}</p>
-      <h1>${esc(h.h1a)}<br>${esc(h.h1b)}<br><em>${esc(h.h1em)}</em></h1>
+      <h1>${esc(h.h1a)}<br><em>${esc(h.h1em)}</em></h1>
       <p class="lede">${esc(h.lede)}</p>
       <div class="hero-actions">
         <a class="btn btn-orange" href="teklif.html">${esc(h.quoteBtn)}</a>
@@ -297,7 +293,6 @@ function home(L) {
         <label class="field">${esc(h.loadLabel)}<input name="yukleme" placeholder="${attr(h.loadPh)}" required></label>
         <label class="field">${esc(h.delLabel)}<input name="teslim" placeholder="${attr(h.delPh)}" required></label>
         <button class="btn btn-orange" type="submit">${esc(h.formBtn)}</button>
-        <a class="btn btn-line" data-wa-form="#home-quote" data-wa-intro="${attr(h.waIntro)}" data-wa-rows="${attr(h.waRows)}" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">${esc(h.waBtn)}</a>
       </div>
       <p class="fine">${esc(h.formFine)}</p>
     </form>
@@ -316,13 +311,13 @@ function home(L) {
   <div class="container">
     <div class="section-head reveal"><p class="eyebrow">${esc(h.svcKicker)}</p><h2>${esc(h.svcTitle)}</h2><p>${esc(h.svcText)}</p></div>
     <div class="bento">
-      ${cards.map(([href, img, cls], i) => `<a class="svc ${cls}" href="${href}"><img src="${A}assets/img/${img}" alt=""><div><span>0${i + 1}</span><h3>${esc(h.svc[i].h)}</h3><p>${esc(h.svc[i].p)}</p></div></a>`).join("")}
+      ${cards.map(([href, img], i) => `<a class="svc" href="${href}"><img src="${A}assets/img/${img}" alt=""><div><span>${String(i + 1).padStart(2, "0")}</span><h3>${esc(h.svc[i].h)}</h3><p>${esc(h.svc[i].p)}</p></div></a>`).join("")}
     </div>
   </div>
 </section>
 <section class="section" style="background:#fff">
   <div class="container">
-    <div class="section-head reveal"><p class="eyebrow">${esc(h.stepKicker)}</p><h2>${esc(h.stepTitle)}</h2></div>
+    <div class="section-head reveal"><p class="eyebrow">${esc(h.stepKicker)}</p><h2>${esc(h.stepTitle)}</h2><p>${esc(h.stepText)}</p></div>
     <div class="steps">
       ${h.steps.map((s, i) => `<article class="step"><div class="num">0${i + 1}</div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></article>`).join("")}
     </div>
@@ -337,8 +332,8 @@ function home(L) {
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="section-head reveal"><p class="eyebrow">${esc(h.laneKicker)}</p><h2>${esc(h.laneTitle)}</h2><p>${esc(h.laneText)}</p></div>
-    <div class="cards-3">
-      ${L.lanes.map((lane) => `<a class="post-card" href="${lane.file}"><img src="${A}assets/img/${lane.photo}" alt=""><span>${esc(lane.kicker)}</span><h3>${esc(lane.cardTitle)}</h3><p>${esc(lane.cardText)}</p></a>`).join("")}
+    <div class="sector-grid">
+      ${h.regions.map((region) => `<article class="sector"><strong>${esc(region.h)}</strong><p>${esc(region.p)}</p></article>`).join("")}
     </div>
     <p style="margin-top:18px"><a class="btn btn-line" href="hatlar.html">${esc(h.laneBtn)}</a></p>
   </div>
@@ -347,13 +342,18 @@ function home(L) {
   <div class="container">
     <div class="section-head"><p class="eyebrow">${esc(h.toolKicker)}</p><h2>${esc(h.toolTitle)}</h2></div>
     <div class="why-grid">
-      ${h.tools.map((t) => `<a class="why" href="${t.href}"><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></a>`).join("")}
+      ${h.tools.map((t) => `<article class="why"><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></article>`).join("")}
+    </div>
+    <p class="tool-note">${esc(h.toolNote)}</p>
+    <div class="hero-actions" style="margin-top:16px">
+      <a class="btn btn-orange" href="teklif.html">${esc(h.quoteBtn)}</a>
+      <a class="btn btn-navy" href="iletisim.html">${esc(L.ui.contact)}</a>
     </div>
   </div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="container">
-    <div class="section-head reveal"><p class="eyebrow">${esc(h.secKicker)}</p><h2>${esc(h.secTitle)}</h2></div>
+    <div class="section-head reveal"><p class="eyebrow">${esc(h.secKicker)}</p><h2>${esc(h.secTitle)}</h2><p>${esc(h.secText)}</p></div>
     <div class="sector-grid">${h.sectors.map((s) => `<article class="sector"><strong>${esc(s.h)}</strong><p>${esc(s.p)}</p></article>`).join("")}</div>
     <p style="margin-top:18px"><a class="btn btn-line" href="sektorler.html">${esc(h.sectorsBtn)}</a></p>
   </div>
@@ -477,7 +477,7 @@ function quote(L) {
   <p class="eyebrow">${esc(q.kicker)}</p><h1>${esc(q.h1)}</h1><p class="lede">${esc(q.lede)}</p>
 </div></section>
 <section class="section"><div class="container-s">
-  <form class="card wizard" id="quote-form" data-ajax data-subject="${attr(q.subject)}" data-summary="${attr(JSON.stringify(L.ui.summary))}" data-wa-intro="${attr(q.waIntro)}" novalidate>
+  <form class="card wizard" id="quote-form" data-ajax data-subject="${attr(q.subject)}" data-summary="${attr(JSON.stringify(L.ui.summary))}" novalidate>
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="dil" value="${attr(L.id)}">
     <ol class="progress" aria-label="${attr(q.stepsLabel)}">${q.steps.map((step, i) => `<li${i === 0 ? ' class="on"' : ""}>${esc(step)}</li>`).join("")}</ol>
@@ -515,7 +515,6 @@ function quote(L) {
         <label class="field">${esc(q.name)}<input name="ad" required></label>
         <label class="field">${esc(q.company)}<input name="firma" required></label>
         <label class="field">${esc(q.email)}<input type="email" name="eposta" required></label>
-        <label class="field">${esc(q.phone)}<input type="tel" name="telefon" required placeholder="+90"></label>
         <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html" target="_blank" rel="noopener">${esc(L.ui.readNotice)}</a>${esc(L.ui.consentTail)}</span></label>
       </div>
       <p class="send-error" hidden></p>
@@ -525,7 +524,7 @@ function quote(L) {
       </div>
     </div>
   </form>
-  <div class="success" hidden><h2>${esc(q.successTitle)}</h2><p>${esc(q.successText)}</p><p style="margin-top:14px"><a class="btn btn-line wa-fallback" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">${esc(L.ui.waSend)}</a></p></div>
+  <div class="success" hidden><h2>${esc(q.successTitle)}</h2><p>${esc(q.successText)}</p></div>
   <div class="related"><a href="belgeler.html">${esc(L.ui.docs)}</a><a href="ornek-dosya.html">${esc(L.ui.sample)}</a></div>
 </div></section>`;
 }
@@ -538,7 +537,7 @@ function track(L) {
   <p class="eyebrow">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p>
 </div></section>
 <section class="section"><div class="container two-col"><div>
-  <form class="card wizard" id="track-form" data-ajax data-subject="${attr(t.subject)}" data-wa-intro="${attr(t.waIntro)}">
+  <form class="card wizard" id="track-form" data-ajax data-subject="${attr(t.subject)}">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="dil" value="${attr(L.id)}">
     <div class="form-grid">
@@ -551,7 +550,7 @@ function track(L) {
     <p class="send-error" hidden></p>
     <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">${esc(t.send)}</button></div>
   </form>
-  <div class="success" hidden><h2>${esc(t.successTitle)}</h2><p>${esc(t.successText)}</p><p style="margin-top:14px"><a class="btn btn-line wa-fallback" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">${esc(L.ui.waSend)}</a></p></div>
+  <div class="success" hidden><h2>${esc(t.successTitle)}</h2><p>${esc(t.successText)}</p></div>
 </div>
 <aside class="card" style="padding:22px">
   <h2 style="font-size:1.6rem">${esc(t.sideTitle)}</h2>
@@ -575,27 +574,25 @@ function contact(L) {
 </div></section>
 <section class="section"><div class="container two-col"><div>
   <div class="info-grid" style="grid-template-columns:1fr;margin-bottom:16px">
-    <article class="why"><h3>${esc(c.phoneH)}</h3><p><a href="tel:${phoneHref}">${phone}</a></p></article>
     <article class="why"><h3>${esc(c.mailH)}</h3><p><a href="mailto:${mail}">${mail}</a></p></article>
     <article class="why"><h3>${esc(c.addressH)}</h3><p>${esc(address)}</p></article>
   </div>
   <iframe class="map-frame" title="${attr(c.mapTitle)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Gazi%20Osman%20Pa%C5%9Fa%20Mah.%20Gazi%20Hasan%20Sa%C4%9Fl%C4%B1k%20Sk.%20No%3A2%20Merkez%20Yalova&z=16&output=embed"></iframe>
 </div><div>
-  <form class="card wizard" data-ajax data-subject="${attr(c.subject)}" data-wa-intro="${attr(c.waIntro)}">
+  <form class="card wizard" data-ajax data-subject="${attr(c.subject)}">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="dil" value="${attr(L.id)}">
     <div class="form-grid">
       <label class="field">${esc(c.name)}<input name="ad" required></label>
       <label class="field">${esc(c.company)}<input name="firma"></label>
       <label class="field">${esc(c.email)}<input type="email" name="eposta" required></label>
-      <label class="field">${esc(c.phone)}<input type="tel" name="telefon"></label>
       <label class="field full">${esc(c.message)}<textarea name="mesaj" required></textarea></label>
       <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html">${esc(L.ui.readNotice)}</a>${esc(L.ui.consentShort)}</span></label>
     </div>
     <p class="send-error" hidden></p>
     <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">${esc(c.send)}</button></div>
   </form>
-  <div class="success" hidden><h2>${esc(c.successTitle)}</h2><p>${esc(c.successText)}</p><p style="margin-top:14px"><a class="btn btn-line wa-fallback" href="https://wa.me/905353589060" target="_blank" rel="noopener noreferrer">${esc(L.ui.waSend)}</a></p></div>
+  <div class="success" hidden><h2>${esc(c.successTitle)}</h2><p>${esc(c.successText)}</p></div>
 </div></div></section>`;
 }
 

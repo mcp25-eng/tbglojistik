@@ -18,26 +18,6 @@
     intro.remove();
   }
 
-  document.querySelectorAll("[data-wa-form]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const form = document.querySelector(link.dataset.waForm);
-      if (!form) return;
-      const value = (name) => {
-        const field = form.elements.namedItem(name);
-        if (!field || typeof field.value !== "string") return "";
-        return field.value.trim();
-      };
-      const rows = (link.dataset.waRows || "").split(";").map((row) => {
-        const cut = row.indexOf("=");
-        if (cut < 0) return "";
-        const filled = value(row.slice(cut + 1));
-        return filled ? row.slice(0, cut) + ": " + filled : "";
-      }).filter(Boolean);
-      const text = [link.dataset.waIntro || "", ...rows].filter(Boolean).join("\n");
-      link.href = "https://wa.me/905353589060?text=" + encodeURIComponent(text);
-    });
-  });
-
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!link || link.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -157,48 +137,6 @@
     if (box) box.hidden = false;
   }
 
-  function whatsAppUrl(form) {
-    const lines = [];
-    let labels = {};
-    try { labels = JSON.parse(form.dataset.summary || "{}"); } catch (e) {}
-    const named = {
-      mod: labels.mod,
-      yukleme: labels.load,
-      teslim: labels.deliver,
-      incoterm: labels.inco,
-      mal: labels.goods,
-      agirlik: labels.weight,
-      dil: "Dil"
-    };
-    form.querySelectorAll("input, select, textarea").forEach((el) => {
-      if (!el.name || el.name === "_honey" || el.name === "kvkk") return;
-      if (el.type === "radio" && !el.checked) return;
-      if (el.type === "checkbox") return;
-      if (el.closest("#konteyner-wrap")?.hidden) return;
-      const value = String(el.value || "").trim();
-      if (!value) return;
-      let label = named[el.name];
-      if (!label) {
-        const holder = el.closest("label");
-        if (holder) {
-          const copy = holder.cloneNode(true);
-          copy.querySelectorAll("input, select, textarea, small, a, span").forEach((node) => node.remove());
-          label = copy.textContent.replace(/\s+/g, " ").trim();
-        }
-      }
-      lines.push((label || el.name) + ": " + (el.name === "agirlik" ? value + " kg" : value));
-    });
-    const text = [form.dataset.waIntro || "", ...lines].filter(Boolean).join("\n");
-    return "https://wa.me/905353589060?text=" + encodeURIComponent(text);
-  }
-
-  function openWhatsApp(form) {
-    const url = whatsAppUrl(form);
-    const fallback = form.parentElement.querySelector(".wa-fallback");
-    if (fallback) fallback.href = url;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
   function showSendError(form, error) {
     const slot = form.querySelector(".send-error");
     if (!slot) return;
@@ -214,7 +152,6 @@
       if (!form.reportValidity()) return;
       const btn = form.querySelector("[type='submit']");
       btn.disabled = true;
-      openWhatsApp(form);
       try {
         await sendForm(form);
         showSuccess(form);
@@ -244,7 +181,7 @@
     const containerWrap = quote.querySelector("#konteyner-wrap");
     const syncContainer = () => {
       const selected = quote.querySelector("input[name='mod']:checked")?.value || "";
-      const show = selected === "Deniz FCL" || selected === "Proje kargo";
+      const show = /FCL|LCL|Konteyner|Proje/.test(selected);
       if (containerWrap) containerWrap.hidden = !show;
     };
     quote.querySelectorAll("input[name='mod']").forEach((radio) => radio.addEventListener("change", syncContainer));
@@ -324,7 +261,6 @@
       if (!validate(4)) return;
       const btn = quote.querySelector("[type='submit']");
       btn.disabled = true;
-      openWhatsApp(quote);
       try {
         await sendForm(quote);
         showSuccess(quote);
