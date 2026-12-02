@@ -139,8 +139,7 @@ export default {
     desk: [
       { h: "Written quote", p: "Mode, transit and local charges on separate lines." },
       { h: "File tracking", p: "Ask with a TBG reference, container, B/L, AWB or CMR." },
-      { h: "Document order", p: "Bill of lading, packing list and instructions in the same thread." },
-      { h: "One counterpart", p: "The same operations address for the whole shipment: operation@tbglojistik.com" }
+      { h: "Document order", p: "Bill of lading, packing list and instructions in the same thread." }
     ],
     laneKicker: "05 — Lanes",
     laneTitle: "From Türkiye to the world, and back.",

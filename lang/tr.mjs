@@ -139,8 +139,7 @@ export default {
     desk: [
       { h: "Yazılı teklif", p: "Mod, transit ve yerel masraflar ayrı satırlarda." },
       { h: "Dosya takibi", p: "TBG referansı, konteyner, B/L, AWB veya CMR ile sorgulama." },
-      { h: "Belge düzeni", p: "Konşimento, çeki listesi ve talimat aynı yazışmada." },
-      { h: "Tek muhatap", p: "Sevkiyat boyunca aynı operasyon adresi: operation@tbglojistik.com" }
+      { h: "Belge düzeni", p: "Konşimento, çeki listesi ve talimat aynı yazışmada." }
     ],
     laneKicker: "05 — Hatlar",
     laneTitle: "Türkiye’den dünyaya, dünyadan Türkiye’ye.",
