@@ -225,6 +225,7 @@ function layout(lang, page) {
     <div class="footer-bottom">
       <div class="container">
         <span>${esc(ui.rights)}</span>
+        <a href="${A}assets/docs/tbg-tio-belge.pdf" target="_blank" rel="noopener">${esc(ui.tioDoc)}</a>
         <a href="teklif.html">${esc(ui.quote)}</a>
       </div>
     </div>

@@ -454,7 +454,7 @@ select {
 .site-footer a { display: block; padding: 4px 0; font-weight: 700; color: var(--navy); }
 .footer-grid a:hover { color: var(--orange-btn); }
 .footer-bottom { margin-top: 28px; background: var(--navy-deep); color: rgba(255,255,255,.8); }
-.footer-bottom .container { min-height: 54px; font-size: 14px; }
+.footer-bottom .container { min-height: 54px; font-size: 14px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
 .footer-bottom a { color: #fff; display: inline; padding: 0; }
 
 .page-hero {

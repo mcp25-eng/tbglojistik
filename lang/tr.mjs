@@ -43,6 +43,7 @@ export default {
     footerCompany: "Kurumsal",
     footerContact: "İletişim",
     rights: "© 2026 TBG LOJİSTİK TİCARET LİMİTED ŞİRKETİ. Tüm hakları saklıdır.",
+    tioDoc: "TİO belgemiz",
     cookieBefore: "Site deneyimi için zorunlu çerez kullanırız. Ayrıntı için",
     cookieLink: "çerez politikası",
     cookieAfter: ".",
