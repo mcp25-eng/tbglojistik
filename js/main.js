@@ -45,6 +45,18 @@
   window.addEventListener("pageshow", resetLeaving);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) resetLeaving(); });
 
+  const modeScenes = document.querySelectorAll(".mode-scene");
+  if (modeScenes.length) {
+    if ("IntersectionObserver" in window) {
+      const sceneIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle("live", entry.isIntersecting));
+      }, { threshold: 0.05 });
+      modeScenes.forEach((el) => sceneIo.observe(el));
+    } else {
+      modeScenes.forEach((el) => el.classList.add("live"));
+    }
+  }
+
   const road = document.querySelector("#road-scene");
   if (road) {
     const tiles = road.querySelectorAll(".cargo-tile");
@@ -403,3 +415,4 @@
     form.addEventListener("input", run);
   });
 })();
+

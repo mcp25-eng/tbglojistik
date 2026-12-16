@@ -4,6 +4,7 @@ import tr from "./lang/tr.mjs";
 import en from "./lang/en.mjs";
 import zh from "./lang/zh.mjs";
 import { TRUCK_DEFS, truckSvg } from "./truck.mjs";
+import { modeScene, SERVICE_SCENE, LANE_SCENE } from "./scenes.mjs";
 
 const BUILD_V = Date.now().toString(36);
 
@@ -435,6 +436,7 @@ function servicePage(L, o) {
     <p class="lede">${esc(o.lede)}</p>
   </div>
 </section>
+${modeScene(SERVICE_SCENE[o.file], o.alt)}
 <article class="prose"><div class="container split"><div>
   <h2>${esc(L.ui.serviceAbout)}</h2>
   ${o.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}
@@ -783,6 +785,7 @@ function lanePage(L, lane) {
   ${crumbs([{ href: "index.html", label: L.ui.home }, { href: "hatlar.html", label: L.ui.lanes }, { label: lane.crumb }], L.ui.crumbs)}
   <p class="eyebrow">${esc(lane.pageKicker || lane.kicker)}</p><h1>${esc(lane.h1)}</h1><p class="lede">${esc(lane.lede)}</p>
 </div></section>
+${modeScene(LANE_SCENE[lane.file], lane.alt)}
 <article class="prose"><div class="container split"><div>
   <h2>${esc(L.ui.serviceAbout)}</h2>
   ${lane.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}

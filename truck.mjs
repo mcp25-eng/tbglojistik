@@ -58,7 +58,7 @@ export function truckSvg({ brand = true, zones = false } = {}) {
     ? Array.from({ length: 6 }, (_, i) => `<rect class="zone z${i}" x="${33 + i * 96}" y="40" width="88" height="62" rx="5"/>`).join("")
     : "";
   const mark = brand
-    ? `<text x="46" y="88" font-family="Outfit, Segoe UI, sans-serif" font-weight="800" font-size="58" letter-spacing="3" fill="#0c2340">TBG</text><text x="49" y="104" font-family="Outfit, Segoe UI, sans-serif" font-weight="700" font-size="13" letter-spacing="8" fill="#8d6b34">LOGISTICS</text>`
+    ? `<text x="318" y="84" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif" font-weight="800" font-size="60" letter-spacing="4" fill="#0c2340">TBG</text><text x="322" y="103" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif" font-weight="700" font-size="13" letter-spacing="9" fill="#8d6b34">LOGISTICS</text>`
     : "";
   return `<svg class="truck-art" viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="overflow:visible">
   <ellipse cx="400" cy="${GY - 1}" rx="392" ry="9" fill="#000" opacity=".6" filter="url(#tkBlur)"/>
@@ -76,7 +76,6 @@ export function truckSvg({ brand = true, zones = false } = {}) {
   ${postShapes}
   <rect x="20" y="28" width="592" height="7" rx="3" fill="url(#tkChrome)"/>
   <rect x="20" y="148" width="592" height="8" rx="2" fill="url(#tkChrome)"/>
-  ${mark}
   <rect x="20" y="112" width="592" height="9" fill="#e56a14"/>
   <rect x="20" y="123" width="592" height="3" fill="#c6a56b"/>
   <rect x="20" y="128" width="592" height="20" fill="#0c2340"/>
@@ -85,6 +84,7 @@ export function truckSvg({ brand = true, zones = false } = {}) {
   <rect x="120" y="28" width="130" height="128" fill="url(#tkSheen)" opacity=".5"/>
   <rect x="360" y="28" width="150" height="128" fill="url(#tkSheen)" opacity=".38"/>
   ${zoneRects}
+  ${mark}
   <!-- rear lights, reflectors, plate -->
   <rect x="14" y="120" width="8" height="28" rx="2" fill="#a3140b"/><rect x="15" y="124" width="6" height="8" rx="1.5" fill="#ff4a38"/><rect x="15" y="136" width="6" height="6" rx="1.5" fill="#ffb02e"/>
   <rect x="26" y="136" width="18" height="9" rx="1.5" fill="#f5f6f8"/>
