@@ -106,7 +106,7 @@ function layout(lang, page) {
   const A = assetOf(lang);
   const ui = lang.ui;
   const cur = (key) => page.active === key ? ' aria-current="page"' : "";
-  const serviceKeys = new Set(["services", "deniz", "hava", "kara", "rail", "depo", "gumruk", "proje"]);
+  const serviceKeys = new Set(["services", ...lang.services.map((item) => item.active)]);
   const hizmet = serviceKeys.has(page.active) ? ' aria-current="page"' : "";
   const robots = page.robots || "index,follow,max-image-preview:large";
   const alternates = languages.map((item) => `<link rel="alternate" hreflang="${item.htmlLang}" href="${locOf(item, page.file)}">`).join("\n  ");
@@ -179,13 +179,7 @@ function layout(lang, page) {
           <button class="drop-btn" type="button" aria-expanded="false"${hizmet}>${esc(ui.services)} <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <div class="drop-panel">
             <a class="wide" href="hizmetler.html"${cur("services")}>${esc(ui.allServices)}</a>
-            <a href="denizyolu.html"${cur("deniz")}>${esc(ui.sea)}</a>
-            <a href="havayolu.html"${cur("hava")}>${esc(ui.air)}</a>
-            <a href="karayolu.html"${cur("kara")}>${esc(ui.road)}</a>
-            <a href="demiryolu.html"${cur("rail")}>${esc(ui.rail)}</a>
-            <a href="depolama.html"${cur("depo")}>${esc(ui.warehouse)}</a>
-            <a href="gumruk.html"${cur("gumruk")}>${esc(ui.customs)}</a>
-            <a href="proje-kargo.html"${cur("proje")}>${esc(ui.project)}</a>
+            ${lang.services.map((item) => `<a href="${item.file}"${cur(item.active)}>${esc(item.nav)}</a>`).join("")}
           </div>
         </div>
         <a href="sektorler.html"${cur("sectors")}>${esc(ui.sectors)}</a>
@@ -208,13 +202,7 @@ function layout(lang, page) {
       </div>
       <div>
         <h2>${esc(ui.footerServices)}</h2>
-        <a href="denizyolu.html">${esc(ui.sea)}</a>
-        <a href="havayolu.html">${esc(ui.air)}</a>
-        <a href="karayolu.html">${esc(ui.road)}</a>
-        <a href="demiryolu.html">${esc(ui.rail)}</a>
-        <a href="depolama.html">${esc(ui.warehouse)}</a>
-        <a href="gumruk.html">${esc(ui.customsLong)}</a>
-        <a href="proje-kargo.html">${esc(ui.project)}</a>
+        ${lang.services.map((item) => `<a href="${item.file}">${esc(item.nav)}</a>`).join("")}
       </div>
       <div>
         <h2>${esc(ui.footerCompany)}</h2>
@@ -400,8 +388,9 @@ function servicePage(L, o) {
   </div>
 </section>
 <article class="prose"><div class="container split"><div>
+  <h2>${esc(L.ui.serviceAbout)}</h2>
   ${o.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}
-  <h2>${esc(L.ui.onThisLane)}</h2>
+  <h2>${esc(L.ui.serviceScope)}</h2>
   <ul class="check">${o.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
   <div class="related">
     <a href="teklif.html">${esc(L.ui.quote)}</a>
@@ -422,8 +411,7 @@ function servicesIndex(L) {
   <p class="eyebrow">${esc(s.kicker)}</p><h1>${esc(s.h1)}</h1><p class="lede">${esc(s.lede)}</p>
 </div></section>
 <section class="section"><div class="container info-grid">
-  ${s.cards.map((c, i) => `<a class="post-card" href="${L.services[i].file}"><img src="${A}assets/img/${L.services[i].photo}" alt=""><span>0${i + 1}</span><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></a>`).join("")}
-  <article class="post-card"><img src="${A}assets/img/ship.jpg" alt=""><span>08</span><h3>${esc(s.multiH)}</h3><p>${esc(s.multiP)}</p></article>
+  ${L.services.map((item, i) => `<a class="post-card" href="${item.file}"><img src="${A}assets/img/${item.photo}" alt="${attr(item.alt)}"><span>${String(i + 1).padStart(2, "0")}</span><h3>${esc(item.nav)}</h3><p>${esc(item.card)}</p></a>`).join("")}
 </div>
 <div class="container"><div class="related">
   <a href="hatlar.html">${esc(L.ui.lanes)}</a>
@@ -462,7 +450,14 @@ function sectors(L) {
 <section class="section"><div class="container sector-grid">
   ${s.items.map((item) => `<article class="sector"><strong>${esc(item.h)}</strong><p>${esc(item.p)}</p></article>`).join("")}
 </div></section>
-${cta(L)}`;
+<section class="section" style="padding-top:0"><div class="container"><div class="sector-close">
+  <h2>${esc(s.closeH)}</h2>
+  <p>${esc(s.closeP)}</p>
+  <div class="cta-actions" style="justify-content:center">
+    <a class="btn btn-orange" href="teklif.html">${esc(s.closeQuote)}</a>
+    <a class="btn btn-line" href="iletisim.html">${esc(s.closeContact)}</a>
+  </div>
+</div></div></section>`;
 }
 
 function fieldOptions(list) {
@@ -483,30 +478,73 @@ function quote(L) {
     <ol class="progress" aria-label="${attr(q.stepsLabel)}">${q.steps.map((step, i) => `<li${i === 0 ? ' class="on"' : ""}>${esc(step)}</li>`).join("")}</ol>
     <div data-step="1">
       <h2 style="margin-bottom:12px">${esc(q.modeTitle)}</h2>
-      <div class="modes">${L.modes.map((m) => `<label class="mode"><input type="radio" name="mod" value="${attr(m.v)}"><span>${esc(m.t)}<small>${esc(m.s)}</small></span></label>`).join("")}</div>
+      <div class="modes">${q.modes.map((m) => `<label class="mode"><input type="radio" name="mod" value="${attr(m.v)}" data-scope="${attr(m.scope)}"><span>${esc(m.t)}<small>${esc(m.s)}</small></span></label>`).join("")}</div>
       <p class="err" hidden>${esc(q.errMode)}</p>
       <div class="wizard-nav"><span></span><button class="btn btn-orange" type="button" data-next>${esc(q.next)}</button></div>
     </div>
     <div data-step="2" hidden>
+      <h2>${esc(q.routeTitle)}</h2>
+      <div class="scope-toggle" id="scope-toggle" hidden>
+        <button type="button" data-scope-pick="domestic">${esc(q.scopeDomestic)}</button>
+        <button type="button" data-scope-pick="international">${esc(q.scopeIntl)}</button>
+      </div>
+      <div id="route-intl" hidden>
+        <p class="fine">${esc(q.opLabel)}</p>
+        <div class="ops">${q.ops.map((op, i) => `<label class="op"><input type="radio" name="operasyon" value="${attr(op.v)}"${i === 0 ? " checked" : ""}> ${esc(op.t)}</label>`).join("")}</div>
+      </div>
       <div class="form-grid">
-        <label class="field">${esc(q.load)}<input name="yukleme" required placeholder="${attr(q.loadPh)}"></label>
-        <label class="field">${esc(q.deliver)}<input name="teslim" required placeholder="${attr(q.deliverPh)}"></label>
-        <label class="field">${esc(q.inco)}<select name="incoterm" required>${INCO.map((x) => `<option>${x}</option>`).join("")}</select></label>
+        <label class="field" data-intl>${esc(q.loadCountry)}<input name="yukleme_ulke" placeholder="${attr(q.loadCountryPh)}"></label>
+        <label class="field" data-intl>${esc(q.deliverCountry)}<input name="teslim_ulke" placeholder="${attr(q.deliverCountryPh)}"></label>
+        <label class="field">${esc(q.loadCity)}<input name="yukleme" required placeholder="${attr(q.loadCityPh)}"></label>
+        <label class="field">${esc(q.deliverCity)}<input name="teslim" required placeholder="${attr(q.deliverCityPh)}"></label>
+        <label class="field">${esc(q.loadAddr)}<input name="yukleme_adres" placeholder="${attr(q.loadAddrPh)}"></label>
+        <label class="field">${esc(q.deliverAddr)}<input name="teslim_adres" placeholder="${attr(q.deliverAddrPh)}"></label>
         <label class="field">${esc(q.ready)}<input type="date" name="hazir_tarih"></label>
+        <label class="field">${esc(q.deliverBy)}<input type="date" name="teslim_tarih"></label>
+        <label class="field full" data-intl>${esc(q.inco)}<select name="incoterm"><option value="">${esc(q.incoPh)}</option>${INCO.map((x) => `<option>${x}</option>`).join("")}</select></label>
       </div>
       <div class="wizard-nav"><button class="btn btn-line" type="button" data-prev>${esc(q.back)}</button><button class="btn btn-orange" type="button" data-next>${esc(q.next)}</button></div>
     </div>
     <div data-step="3" hidden>
+      <h2>${esc(q.cargoTitle)}</h2>
       <div class="form-grid">
         <label class="field full">${esc(q.goods)}<input name="mal" required placeholder="${attr(q.goodsPh)}"></label>
-        <label class="field">${esc(q.weight)}<input name="agirlik" required inputmode="decimal" placeholder="1000"></label>
-        <label class="field">${esc(q.volume)}<input name="hacim" inputmode="decimal" placeholder="3"></label>
-        <label class="field">${esc(q.packages)}<input name="kap" inputmode="numeric" placeholder="10"></label>
+        <label class="field">${esc(q.gtip)}<input name="gtip" placeholder="${attr(q.gtipPh)}"></label>
         <label class="field">${esc(q.pack)}<select name="ambalaj">${fieldOptions(q.packs)}</select></label>
-        <label class="field full" id="konteyner-wrap" hidden>${esc(q.container)}<select name="konteyner">${fieldOptions(q.containers)}</select></label>
-        <label class="field full">${esc(q.dg)}<select name="tehlikeli">${fieldOptions(q.dgOpts)}</select></label>
-        <label class="field full">${esc(q.note)}<textarea name="not" placeholder="${attr(q.notePh)}"></textarea></label>
       </div>
+      <div id="konteyner-wrap" hidden>
+        <h3>${esc(q.containerTitle)}</h3>
+        <div class="form-grid">
+          <label class="field">${esc(q.container)}<select name="konteyner">${fieldOptions(q.containers)}</select></label>
+          <label class="field">${esc(q.boxCount)}<input name="konteyner_adet" inputmode="numeric" value="1"></label>
+        </div>
+        <label class="op"><input type="checkbox" name="farkli_konteyner" value="Evet"> ${esc(q.boxMix)}</label>
+      </div>
+      <h3>${esc(q.dimsTitle)}</h3>
+      <div id="cargo-groups">
+        <div class="cargo-group" data-group>
+          <strong>${esc(q.groupTitle)} 1</strong>
+          <div class="form-grid">
+            <label class="field">${esc(q.pieces)}<input name="kap" inputmode="numeric" value="1" data-pieces></label>
+            <label class="field">${esc(q.unitWeight)}<input name="birim_agirlik" inputmode="decimal" data-weight></label>
+            <label class="field">${esc(q.len)}<input name="uzunluk" inputmode="decimal" data-l></label>
+            <label class="field">${esc(q.wid)}<input name="genislik" inputmode="decimal" data-w></label>
+            <label class="field">${esc(q.hei)}<input name="yukseklik" inputmode="decimal" data-h></label>
+            <label class="field">${esc(q.volLabel)}<input data-vol readonly></label>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-line" type="button" id="add-group" style="width:100%;margin-top:10px">${esc(q.addLine)}</button>
+      <div class="cargo-totals" id="cargo-totals" data-pieces="${attr(q.totalPieces)}" data-kg="${attr(q.totalKg)}" data-m3="${attr(q.totalM3)}"></div>
+      <input type="hidden" name="yuk_olculeri" id="yuk-olculeri">
+      <div class="form-grid">
+        <fieldset class="field full"><legend>${esc(q.stackLabel)}</legend>${q.stackOpts.map((op, i) => `<label class="op"><input type="radio" name="istif" value="${attr(op.v)}"${i === 2 ? " checked" : ""}> ${esc(op.t)}</label>`).join("")}</fieldset>
+        <fieldset class="field full"><legend>${esc(q.dg)}</legend>${q.dgOpts.map((op, i) => `<label class="op"><input type="radio" name="tehlikeli" value="${attr(op.v)}"${i === 0 ? " checked" : ""}> ${esc(op.t)}</label>`).join("")}</fieldset>
+      </div>
+      <p class="fine">${esc(q.extrasLabel)}</p>
+      <div class="extras">${q.extras.map((item) => `<label class="op"><input type="checkbox" name="ek_hizmet" value="${attr(item)}"> ${esc(item)}</label>`).join("")}</div>
+      <label class="file-drop">${esc(q.fileTitle)}<span>${esc(q.fileText)}</span><small>${esc(q.fileTypes)}</small><input type="file" name="dosya" accept=".pdf,.xls,.xlsx,.jpg,.jpeg,.png" multiple></label>
+      <label class="field">${esc(q.note)}<textarea name="not" placeholder="${attr(q.notePh)}"></textarea></label>
       <div class="wizard-nav"><button class="btn btn-line" type="button" data-prev>${esc(q.back)}</button><button class="btn btn-orange" type="button" data-next>${esc(q.next)}</button></div>
     </div>
     <div data-step="4" hidden>
@@ -541,10 +579,12 @@ function track(L) {
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="dil" value="${attr(L.id)}">
     <div class="form-grid">
-      <label class="field">${esc(t.refType)}<select name="referans_tipi">${fieldOptions(t.refs)}</select></label>
-      <label class="field">${esc(t.number)}<input name="numara" required></label>
-      <label class="field">${esc(t.name)}<input name="ad" required></label>
-      <label class="field">${esc(t.email)}<input type="email" name="eposta" required></label>
+      <label class="field">${esc(t.refType)}<select name="referans_tipi" required>${fieldOptions(t.refs)}</select></label>
+      <label class="field">${esc(t.number)}<input name="numara" required placeholder="${attr(t.numberPh)}"></label>
+      <label class="field">${esc(t.name)}<input name="ad" required placeholder="${attr(t.namePh)}"></label>
+      <label class="field">${esc(t.company)}<input name="firma" placeholder="${attr(t.companyPh)}"></label>
+      <label class="field">${esc(t.email)}<input type="email" name="eposta" required placeholder="${attr(t.emailPh)}"></label>
+      <label class="field full">${esc(t.note)}<textarea name="not" placeholder="${attr(t.notePh)}"></textarea></label>
       <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html">${esc(L.ui.readNotice)}</a>${esc(L.ui.consentShort)}</span></label>
     </div>
     <p class="send-error" hidden></p>
@@ -553,15 +593,10 @@ function track(L) {
   <div class="success" hidden><h2>${esc(t.successTitle)}</h2><p>${esc(t.successText)}</p></div>
 </div>
 <aside class="card" style="padding:22px">
-  <h2 style="font-size:1.6rem">${esc(t.sideTitle)}</h2>
-  <p style="color:var(--muted);margin:8px 0 0">${esc(t.sideText)}</p>
-  <div class="track-links">
-    <a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a>
-    <a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a>
-    <a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a>
-    <a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a>
-    <a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a>
-  </div>
+  <h2 style="font-size:1.35rem">${esc(t.sideTitle)}</h2>
+  <p style="color:var(--muted);margin:8px 0 14px">${esc(t.sideText)}</p>
+  ${t.carrierGroups.map((group) => `<h3 class="carrier-h">${esc(group.h)}</h3><div class="track-links">${group.items.map((item) => `<a href="${attr(item.href)}" target="_blank" rel="noopener noreferrer">${esc(item.t)}</a>`).join("")}</div>`).join("")}
+  <p class="fine">${esc(t.sideNote)}</p>
 </aside></div></section>`;
 }
 
@@ -618,6 +653,8 @@ function article(L, post) {
 <article class="prose article"><div class="container-s">
   <img src="${A}assets/img/${post.photo}" alt="${attr(post.alt)}" style="width:100%;height:320px;object-fit:cover;border-radius:24px;margin-bottom:18px">
   ${blocks(post.blocks)}
+  ${post.table.length ? `<table class="spec"><thead><tr>${post.tableHead.map((cell) => `<th>${esc(cell)}</th>`).join("")}</tr></thead><tbody>${post.table.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+  ${post.calc ? `<form class="calc" data-calc="${attr(post.calc)}"><h2>${esc(post.calcTitle)}</h2><div class="form-grid"><label class="field">${esc(post.calcL)}<input data-calc-l inputmode="decimal" placeholder="120"></label><label class="field">${esc(post.calcW)}<input data-calc-w inputmode="decimal" placeholder="80"></label><label class="field">${esc(post.calcH)}<input data-calc-h inputmode="decimal" placeholder="100"></label><label class="field">${esc(post.calcOut)}<input data-calc-out readonly></label></div><p class="fine">${esc(post.calcNote)}</p></form>` : ""}
   <div class="related"><a href="teklif.html">${esc(L.ui.articleQuote)}</a><a href="blog.html">${esc(L.ui.backGuide)}</a></div>
 </div></article>`;
 }
@@ -696,11 +733,12 @@ function lanePage(L, lane) {
   return `
 <section class="page-hero ${lane.img}"><div class="container">
   ${crumbs([{ href: "index.html", label: L.ui.home }, { href: "hatlar.html", label: L.ui.lanes }, { label: lane.crumb }], L.ui.crumbs)}
-  <p class="eyebrow">${esc(lane.kicker)}</p><h1>${esc(lane.h1)}</h1><p class="lede">${esc(lane.lede)}</p>
+  <p class="eyebrow">${esc(lane.pageKicker || lane.kicker)}</p><h1>${esc(lane.h1)}</h1><p class="lede">${esc(lane.lede)}</p>
 </div></section>
 <article class="prose"><div class="container split"><div>
+  <h2>${esc(L.ui.serviceAbout)}</h2>
   ${lane.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
-  <h2>${esc(L.ui.onThisLane)}</h2>
+  <h2>${esc(L.ui.serviceScope)}</h2>
   <ul class="check">${lane.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
   <div class="related">
     <a href="${quoteHref(lane.quote)}">${esc(L.ui.quote)}</a>

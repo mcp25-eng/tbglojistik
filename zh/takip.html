@@ -10,8 +10,8 @@
       else document.documentElement.classList.add("intro-on");
     } catch (e) {}
   </script>
-  <title>货运跟踪 | TBG Logistics</title>
-  <meta name="description" content="用 TBG 文件号、集装箱、提单、AWB 或 CMR 向操作台查询状态。">
+  <title>货物查询 | TBG Logistics</title>
+  <meta name="description" content="用参考号查询状态。操作台通过电子邮件回复。">
   <link rel="canonical" href="https://tbglojistik.com/zh/takip.html">
   <link rel="alternate" hreflang="tr" href="https://tbglojistik.com/takip.html">
   <link rel="alternate" hreflang="en" href="https://tbglojistik.com/en/takip.html">
@@ -23,8 +23,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="TBG Logistics">
-  <meta property="og:title" content="货运跟踪 | TBG Logistics">
-  <meta property="og:description" content="用 TBG 文件号、集装箱、提单、AWB 或 CMR 向操作台查询状态。">
+  <meta property="og:title" content="货物查询 | TBG Logistics">
+  <meta property="og:description" content="用参考号查询状态。操作台通过电子邮件回复。">
   <meta property="og:url" content="https://tbglojistik.com/zh/takip.html">
   <meta property="og:image" content="https://tbglojistik.com/assets/img/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -65,13 +65,7 @@
           <button class="drop-btn" type="button" aria-expanded="false">服务 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <div class="drop-panel">
             <a class="wide" href="hizmetler.html">全部服务</a>
-            <a href="denizyolu.html">海运</a>
-            <a href="havayolu.html">空运</a>
-            <a href="karayolu.html">公路</a>
-            <a href="demiryolu.html">铁路</a>
-            <a href="depolama.html">仓储</a>
-            <a href="gumruk.html">关务</a>
-            <a href="proje-kargo.html">项目货</a>
+            <a href="karayolu.html">公路运输</a><a href="denizyolu.html">海运</a><a href="havayolu.html">空运</a><a href="demiryolu.html">铁路运输</a><a href="kargo.html">包裹运输</a><a href="intermodal.html">多式联运</a><a href="proje-kargo.html">项目与重货运输</a><a href="tersane-gemi.html">船厂与船舶物流</a><a href="depolama.html">仓储与保税仓</a><a href="gumruk.html">报关流程协调</a>
           </div>
         </div>
         <a href="sektorler.html">行业</a>
@@ -86,35 +80,32 @@
   <main id="icerik">
     
 <section class="page-hero img-sea"><div class="container">
-  <nav class="crumbs" aria-label="页面路径"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>跟踪</span></nav>
-  <p class="eyebrow">跟踪</p><h1>留下文件号，我们把状态写给您。</h1><p class="lede">没有实时地图的说法。编号交给操作，当前状态回到您的邮箱。</p>
+  <nav class="crumbs" aria-label="页面路径"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>货物查询</span></nav>
+  <p class="eyebrow">货物查询</p><h1>货物运输的每个阶段，我们都在。</h1><p class="lede">用参考号查询国内或国际货物的当前状态，操作团队会按文件回复。</p>
 </div></section>
 <section class="section"><div class="container two-col"><div>
-  <form class="card wizard" id="track-form" data-ajax data-subject="TBG Logistics — 跟踪查询 (ZH)">
+  <form class="card wizard" id="track-form" data-ajax data-subject="TBG Lojistik — Sevkiyat takip talebi">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="dil" value="zh">
     <div class="form-grid">
-      <label class="field">编号类型<select name="referans_tipi"><option value="TBG dosya no">TBG 文件号</option><option value="Konteyner">集装箱</option><option value="Konşimento B/L">提单 B/L</option><option value="AWB">AWB</option><option value="CMR">CMR</option></select></label>
-      <label class="field">编号<input name="numara" required></label>
-      <label class="field">姓名<input name="ad" required></label>
-      <label class="field">邮箱<input type="email" name="eposta" required></label>
+      <label class="field">参考号类型<select name="referans_tipi" required><option value="TBG Referans Numarası">TBG 参考号</option><option value="Konşimento Numarası (B/L)">提单号（B/L）</option><option value="Konteyner Numarası">集装箱号</option><option value="Hava Konşimentosu (AWB)">空运单（AWB）</option><option value="CMR Numarası">CMR 号</option><option value="Kargo Takip Numarası">包裹单号</option><option value="Rezervasyon Numarası">订舱号</option></select></label>
+      <label class="field">参考号<input name="numara" required placeholder="请输入号码"></label>
+      <label class="field">姓名<input name="ad" required placeholder="姓名"></label>
+      <label class="field">公司名称<input name="firma" placeholder="选填"></label>
+      <label class="field">电子邮箱<input type="email" name="eposta" required placeholder="name@company.com"></label>
+      <label class="field full">补充说明<textarea name="not" placeholder="选填"></textarea></label>
       <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html">隐私说明</a> 我已阅读。</span></label>
     </div>
     <p class="send-error" hidden></p>
-    <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">查询状态</button></div>
+    <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">查询货物状态</button></div>
   </form>
-  <div class="success" hidden><h2>查询已收到。</h2><p>查询已发到邮箱。操作会把状态写到您留下的邮箱。</p></div>
+  <div class="success" hidden><h2>已收到查询。</h2><p>已收到查询。操作团队会尽快把货物的当前状态发到您的邮箱。</p></div>
 </div>
 <aside class="card" style="padding:22px">
-  <h2 style="font-size:1.6rem">船公司跟踪</h2>
-  <p style="color:var(--muted);margin:8px 0 0">如果您已有船公司提单，也可以在船公司自己的页面上查看。</p>
-  <div class="track-links">
-    <a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a>
-    <a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a>
-    <a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a>
-    <a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a>
-    <a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a>
-  </div>
+  <h2 style="font-size:1.35rem">承运人官方查询</h2>
+  <p style="color:var(--muted);margin:8px 0 14px">有提单号、集装箱号、空运单号或包裹号时，也可以打开承运人自己的查询页。</p>
+  <h3 class="carrier-h">海运</h3><div class="track-links"><a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a><a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a><a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a><a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a><a href="https://elines.coscoshipping.com/ebusiness/cargoTracking" target="_blank" rel="noopener noreferrer">COSCO Shipping</a><a href="https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking" target="_blank" rel="noopener noreferrer">ONE</a><a href="https://www.shipmentlink.com/servlet/TDB1_CargoTracking.do" target="_blank" rel="noopener noreferrer">Evergreen</a><a href="https://www.oocl.com/eng/ourservices/eservices/cargotracking/Pages/cargotracking.aspx" target="_blank" rel="noopener noreferrer">OOCL</a><a href="https://www.zim.com/tools/track-a-shipment" target="_blank" rel="noopener noreferrer">ZIM</a><a href="https://www.yangming.com/e-service/Track_Trace/track_trace_cargo_tracking.aspx" target="_blank" rel="noopener noreferrer">Yang Ming</a><a href="https://www.hmm21.com/e-service/general/trackNTrace/TrackNTrace.do" target="_blank" rel="noopener noreferrer">HMM</a><a href="https://arkasline.com.tr/en/online-tracking/" target="_blank" rel="noopener noreferrer">Arkas Line</a></div><h3 class="carrier-h">空运</h3><div class="track-links"><a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a><a href="https://lufthansa-cargo.com/eservices/etracking" target="_blank" rel="noopener noreferrer">Lufthansa Cargo</a><a href="https://www.qrcargo.com/s/track-your-shipment" target="_blank" rel="noopener noreferrer">Qatar Airways Cargo</a><a href="https://www.skycargo.com/shipping-services/track-shipments" target="_blank" rel="noopener noreferrer">Emirates SkyCargo</a><a href="https://www.afklcargo.com/mycargo/shipment/detail" target="_blank" rel="noopener noreferrer">Air France KLM Cargo</a><a href="https://www.etihadcargo.com/en/track-and-trace" target="_blank" rel="noopener noreferrer">Etihad Cargo</a></div><h3 class="carrier-h">国际快递</h3><div class="track-links"><a href="https://www.dhl.com/tr-tr/home/tracking.html" target="_blank" rel="noopener noreferrer">DHL</a><a href="https://www.ups.com/track" target="_blank" rel="noopener noreferrer">UPS</a><a href="https://www.fedex.com/tr-tr/tracking.html" target="_blank" rel="noopener noreferrer">FedEx</a></div>
+  <p class="fine">这些链接打开承运人自己的查询页面。</p>
 </aside></div></section>
   </main>
   <footer class="site-footer">
@@ -125,13 +116,7 @@
       </div>
       <div>
         <h2>服务</h2>
-        <a href="denizyolu.html">海运</a>
-        <a href="havayolu.html">空运</a>
-        <a href="karayolu.html">公路</a>
-        <a href="demiryolu.html">铁路</a>
-        <a href="depolama.html">仓储</a>
-        <a href="gumruk.html">关务协调</a>
-        <a href="proje-kargo.html">项目货</a>
+        <a href="karayolu.html">公路运输</a><a href="denizyolu.html">海运</a><a href="havayolu.html">空运</a><a href="demiryolu.html">铁路运输</a><a href="kargo.html">包裹运输</a><a href="intermodal.html">多式联运</a><a href="proje-kargo.html">项目与重货运输</a><a href="tersane-gemi.html">船厂与船舶物流</a><a href="depolama.html">仓储与保税仓</a><a href="gumruk.html">报关流程协调</a>
       </div>
       <div>
         <h2>公司</h2>

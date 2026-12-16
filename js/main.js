@@ -110,18 +110,19 @@
     if (form.querySelector("[name='_honey']")?.value) {
       return { ok: true };
     }
-    const data = {};
+    const data = new FormData();
     new FormData(form).forEach((value, key) => {
       if (key === "_honey") return;
-      data[key] = value;
+      if (value instanceof File && !value.name) return;
+      data.append(key, value);
     });
-    data._subject = form.dataset.subject || "TBG Lojistik — Web sitesi formu";
-    data._template = "table";
-    data._captcha = "false";
+    data.set("_subject", form.dataset.subject || "TBG Lojistik — Web sitesi formu");
+    data.set("_template", "table");
+    data.set("_captcha", "false");
     const res = await fetch("https://formsubmit.co/ajax/operation@tbglojistik.com", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data)
+      headers: { Accept: "application/json" },
+      body: data
     });
     const payload = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -171,7 +172,8 @@
     const params = new URLSearchParams(location.search);
     const mod = params.get("mod");
     if (mod) {
-      const radio = quote.querySelector(`input[name="mod"][value="${CSS.escape(mod)}"]`);
+      let radio = quote.querySelector(`input[name="mod"][value="${CSS.escape(mod)}"]`);
+      if (!radio) radio = [...quote.querySelectorAll("input[name='mod']")].find((el) => el.value.startsWith(mod));
       if (radio) radio.checked = true;
     }
     ["yukleme", "teslim"].forEach((key) => {
@@ -179,13 +181,86 @@
     });
 
     const containerWrap = quote.querySelector("#konteyner-wrap");
-    const syncContainer = () => {
-      const selected = quote.querySelector("input[name='mod']:checked")?.value || "";
-      const show = /FCL|LCL|Konteyner|Proje/.test(selected);
-      if (containerWrap) containerWrap.hidden = !show;
+    const scopeToggle = quote.querySelector("#scope-toggle");
+    const routeIntl = quote.querySelector("#route-intl");
+    let scope = "international";
+    const selectedMode = () => quote.querySelector("input[name='mod']:checked");
+    const applyScope = () => {
+      const mode = selectedMode();
+      const kind = mode?.dataset.scope || "international";
+      if (kind === "both") {
+        scopeToggle.hidden = false;
+        if (!scopeToggle.dataset.picked) scope = "domestic";
+      } else {
+        scopeToggle.hidden = true;
+        scope = kind;
+      }
+      const intl = scope === "international";
+      routeIntl.hidden = !intl;
+      const gate = (root, off) => root?.querySelectorAll("input, select, textarea").forEach((el) => { el.disabled = off; });
+      gate(routeIntl, !intl);
+      quote.querySelectorAll("[data-intl]").forEach((el) => { el.hidden = !intl; gate(el, !intl); });
+      scopeToggle?.querySelectorAll("button").forEach((btn) => btn.classList.toggle("on", btn.dataset.scopePick === scope));
+      const showBox = /FCL/.test(mode?.value || "");
+      if (containerWrap) {
+        containerWrap.hidden = !showBox;
+        gate(containerWrap, !showBox);
+      }
     };
-    quote.querySelectorAll("input[name='mod']").forEach((radio) => radio.addEventListener("change", syncContainer));
-    syncContainer();
+    quote.querySelectorAll("input[name='mod']").forEach((radio) => radio.addEventListener("change", applyScope));
+    scopeToggle?.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-scope-pick]");
+      if (!btn) return;
+      scope = btn.dataset.scopePick;
+      scopeToggle.dataset.picked = "1";
+      applyScope();
+    });
+    applyScope();
+
+    const num = (value) => {
+      const n = Number(String(value || "").replace(",", "."));
+      return Number.isFinite(n) ? n : 0;
+    };
+    const measure = () => {
+      let pieces = 0;
+      let kg = 0;
+      let m3 = 0;
+      const lines = [];
+      quote.querySelectorAll("[data-group]").forEach((group, index) => {
+        const kap = num(group.querySelector("[data-pieces]")?.value);
+        const unit = num(group.querySelector("[data-weight]")?.value);
+        const l = num(group.querySelector("[data-l]")?.value);
+        const w = num(group.querySelector("[data-w]")?.value);
+        const h = num(group.querySelector("[data-h]")?.value);
+        const vol = l && w && h ? (l * w * h) / 1000000 : 0;
+        const out = group.querySelector("[data-vol]");
+        if (out) out.value = vol ? vol.toFixed(3) + " m³" : "";
+        pieces += kap;
+        kg += kap * unit;
+        m3 += kap * vol;
+        if (kap || unit || l) lines.push(`Grup ${index + 1}: ${kap} kap, ${unit} kg, ${l}x${w}x${h} cm`);
+      });
+      const totals = quote.querySelector("#cargo-totals");
+      if (totals) {
+        const pieceLabel = totals.dataset.pieces || "Toplam kap";
+        const kgLabel = totals.dataset.kg || "Toplam brüt";
+        const m3Label = totals.dataset.m3 || "Toplam hacim";
+        totals.innerHTML = `<div><span>${pieceLabel}</span><strong>${pieces || "—"}</strong></div><div><span>${kgLabel}</span><strong>${kg ? kg.toLocaleString("tr-TR") + " kg" : "—"}</strong></div><div><span>${m3Label}</span><strong>${m3 ? m3.toFixed(3) + " m³" : "—"}</strong></div>`;
+      }
+      const hidden = quote.querySelector("#yuk-olculeri");
+      if (hidden) hidden.value = lines.join(" | ");
+    };
+    quote.querySelector("#cargo-groups")?.addEventListener("input", measure);
+    quote.querySelector("#add-group")?.addEventListener("click", () => {
+      const box = quote.querySelector("#cargo-groups");
+      const first = box.querySelector("[data-group]");
+      const copy = first.cloneNode(true);
+      copy.querySelectorAll("input").forEach((input) => { input.value = input.dataset.pieces !== undefined ? "1" : ""; });
+      copy.querySelector("strong").textContent = copy.querySelector("strong").textContent.replace(/\d+/, String(box.children.length + 1));
+      box.appendChild(copy);
+      measure();
+    });
+    measure();
 
     const showStep = (n) => {
       step = n;
@@ -211,6 +286,14 @@
         if (err) err.hidden = picked;
         if (!picked) ok = false;
       }
+      if (n === 2 && scope === "international") {
+        ["yukleme_ulke", "teslim_ulke", "incoterm"].forEach((name) => {
+          const el = quote.elements[name];
+          const bad = !el || !String(el.value).trim();
+          mark(el, bad);
+          if (bad) ok = false;
+        });
+      }
       panel.querySelectorAll("[required]").forEach((el) => {
         if (el.type === "radio") return;
         const bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
@@ -229,16 +312,15 @@
       if (!box) return;
       const val = (name) => quote.elements[name]?.value || quote.querySelector(`input[name="${name}"]:checked`)?.value || "—";
       const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const weight = quote.elements.agirlik?.value?.trim();
-      let labels = { mod: "Mod", load: "Yükleme", deliver: "Teslim", inco: "Incoterms", goods: "Mal", weight: "Ağırlık" };
+      let labels = { mod: "Mod", load: "Yükleme", deliver: "Teslim", inco: "Incoterms", goods: "Mal", weight: "Ölçüler" };
       try { labels = { ...labels, ...JSON.parse(quote.dataset.summary || "{}") }; } catch (e) {}
       const rows = [
         [labels.mod, val("mod")],
-        [labels.load, val("yukleme")],
-        [labels.deliver, val("teslim")],
-        [labels.inco, val("incoterm")],
+        [labels.load, [val("yukleme_ulke"), val("yukleme")].filter((item) => item && item !== "—").join(", ") || "—"],
+        [labels.deliver, [val("teslim_ulke"), val("teslim")].filter((item) => item && item !== "—").join(", ") || "—"],
+        [labels.inco, scope === "international" ? val("incoterm") : "—"],
         [labels.goods, val("mal")],
-        [labels.weight, weight ? weight + " kg" : "—"]
+        [labels.weight, val("yuk_olculeri")]
       ];
       box.innerHTML = rows.map(([k, v]) => `<div><strong>${esc(k)}</strong><span>${esc(v)}</span></div>`).join("");
     };
@@ -272,4 +354,16 @@
 
     if (mod && params.get("yukleme") && params.get("teslim")) showStep(2);
   }
+
+  document.querySelectorAll("[data-calc]").forEach((form) => {
+    const run = () => {
+      const l = Number(form.querySelector("[data-calc-l]").value.replace(",", ".")) || 0;
+      const w = Number(form.querySelector("[data-calc-w]").value.replace(",", ".")) || 0;
+      const h = Number(form.querySelector("[data-calc-h]").value.replace(",", ".")) || 0;
+      const divisor = Number(form.dataset.calc) || 6000;
+      const out = form.querySelector("[data-calc-out]");
+      out.value = l && w && h ? ((l * w * h) / divisor).toFixed(2) + " kg" : "";
+    };
+    form.addEventListener("input", run);
+  });
 })();

@@ -10,8 +10,8 @@
       else document.documentElement.classList.add("intro-on");
     } catch (e) {}
   </script>
-  <title>Shipment Tracking | TBG Logistics</title>
-  <meta name="description" content="Ask TBG for a status update with a file number, container, bill of lading, AWB or CMR.">
+  <title>Shipment tracking | TBG Logistics</title>
+  <meta name="description" content="Ask for a status with your reference. Operations replies by email.">
   <link rel="canonical" href="https://tbglojistik.com/en/takip.html">
   <link rel="alternate" hreflang="tr" href="https://tbglojistik.com/takip.html">
   <link rel="alternate" hreflang="en" href="https://tbglojistik.com/en/takip.html">
@@ -23,8 +23,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="TBG Logistics">
-  <meta property="og:title" content="Shipment Tracking | TBG Logistics">
-  <meta property="og:description" content="Ask TBG for a status update with a file number, container, bill of lading, AWB or CMR.">
+  <meta property="og:title" content="Shipment tracking | TBG Logistics">
+  <meta property="og:description" content="Ask for a status with your reference. Operations replies by email.">
   <meta property="og:url" content="https://tbglojistik.com/en/takip.html">
   <meta property="og:image" content="https://tbglojistik.com/assets/img/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -65,13 +65,7 @@
           <button class="drop-btn" type="button" aria-expanded="false">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <div class="drop-panel">
             <a class="wide" href="hizmetler.html">All services</a>
-            <a href="denizyolu.html">Ocean</a>
-            <a href="havayolu.html">Air</a>
-            <a href="karayolu.html">Road</a>
-            <a href="demiryolu.html">Rail</a>
-            <a href="depolama.html">Storage</a>
-            <a href="gumruk.html">Customs</a>
-            <a href="proje-kargo.html">Project cargo</a>
+            <a href="karayolu.html">Road freight</a><a href="denizyolu.html">Ocean freight</a><a href="havayolu.html">Air freight</a><a href="demiryolu.html">Rail freight</a><a href="kargo.html">Parcel freight</a><a href="intermodal.html">Intermodal freight</a><a href="proje-kargo.html">Project and heavy cargo</a><a href="tersane-gemi.html">Shipyard and vessel logistics</a><a href="depolama.html">Storage and bonded warehouse</a><a href="gumruk.html">Customs coordination</a>
           </div>
         </div>
         <a href="sektorler.html">Sectors</a>
@@ -87,34 +81,31 @@
     
 <section class="page-hero img-sea"><div class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Tracking</span></nav>
-  <p class="eyebrow">Tracking</p><h1>Leave the file number. We will write the status.</h1><p class="lede">There is no live-map claim. Your reference goes to operations, and the current status returns by email.</p>
+  <p class="eyebrow">TRACKING</p><h1>We stay with the shipment while it moves.</h1><p class="lede">Ask for the current status of a domestic or international shipment with your reference. The operations team replies with what they can see on the file.</p>
 </div></section>
 <section class="section"><div class="container two-col"><div>
-  <form class="card wizard" id="track-form" data-ajax data-subject="TBG Logistics — Tracking request (EN)">
+  <form class="card wizard" id="track-form" data-ajax data-subject="TBG Lojistik — Sevkiyat takip talebi">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="dil" value="en">
     <div class="form-grid">
-      <label class="field">Reference type<select name="referans_tipi"><option value="TBG dosya no">TBG file no.</option><option value="Konteyner">Container</option><option value="Konşimento B/L">Bill of lading</option><option value="AWB">AWB</option><option value="CMR">CMR</option></select></label>
-      <label class="field">Number<input name="numara" required></label>
-      <label class="field">Full name<input name="ad" required></label>
-      <label class="field">Email<input type="email" name="eposta" required></label>
+      <label class="field">Reference type<select name="referans_tipi" required><option value="TBG Referans Numarası">TBG reference</option><option value="Konşimento Numarası (B/L)">Bill of lading (B/L)</option><option value="Konteyner Numarası">Container number</option><option value="Hava Konşimentosu (AWB)">Air waybill (AWB)</option><option value="CMR Numarası">CMR number</option><option value="Kargo Takip Numarası">Parcel tracking number</option><option value="Rezervasyon Numarası">Booking number</option></select></label>
+      <label class="field">Reference number<input name="numara" required placeholder="Enter the number"></label>
+      <label class="field">Your name<input name="ad" required placeholder="Name"></label>
+      <label class="field">Company<input name="firma" placeholder="Optional"></label>
+      <label class="field">Email<input type="email" name="eposta" required placeholder="name@company.com"></label>
+      <label class="field full">Note<textarea name="not" placeholder="Optional"></textarea></label>
       <label class="consent full"><input type="checkbox" name="kvkk" value="Evet" required><span><a href="kvkk.html">the privacy notice</a> I have read the notice.</span></label>
     </div>
     <p class="send-error" hidden></p>
-    <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">Ask for status</button></div>
+    <div class="wizard-nav"><span></span><button class="btn btn-orange" type="submit">Ask for the status</button></div>
   </form>
-  <div class="success" hidden><h2>The query is received.</h2><p>The query was emailed. Operations will write the status to the email you gave.</p></div>
+  <div class="success" hidden><h2>Request received.</h2><p>Your tracking request has been received. Operations will email the current status of the shipment.</p></div>
 </div>
 <aside class="card" style="padding:22px">
-  <h2 style="font-size:1.6rem">Carrier tracking</h2>
-  <p style="color:var(--muted);margin:8px 0 0">If you already have the ocean carrier’s bill of lading, you can also look on the carrier’s own page.</p>
-  <div class="track-links">
-    <a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a>
-    <a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a>
-    <a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a>
-    <a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a>
-    <a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a>
-  </div>
+  <h2 style="font-size:1.35rem">Carrier tracking systems</h2>
+  <p style="color:var(--muted);margin:8px 0 14px">With a bill of lading, container, AWB or parcel number you can also open the carrier’s own tracking page.</p>
+  <h3 class="carrier-h">Ocean</h3><div class="track-links"><a href="https://www.msc.com/en/track-a-shipment" target="_blank" rel="noopener noreferrer">MSC</a><a href="https://www.maersk.com/tracking/" target="_blank" rel="noopener noreferrer">Maersk</a><a href="https://www.cma-cgm.com/ebusiness/tracking" target="_blank" rel="noopener noreferrer">CMA CGM</a><a href="https://www.hapag-lloyd.com/en/online-business/track/track-by-booking-solution.html" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a><a href="https://elines.coscoshipping.com/ebusiness/cargoTracking" target="_blank" rel="noopener noreferrer">COSCO Shipping</a><a href="https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking" target="_blank" rel="noopener noreferrer">ONE</a><a href="https://www.shipmentlink.com/servlet/TDB1_CargoTracking.do" target="_blank" rel="noopener noreferrer">Evergreen</a><a href="https://www.oocl.com/eng/ourservices/eservices/cargotracking/Pages/cargotracking.aspx" target="_blank" rel="noopener noreferrer">OOCL</a><a href="https://www.zim.com/tools/track-a-shipment" target="_blank" rel="noopener noreferrer">ZIM</a><a href="https://www.yangming.com/e-service/Track_Trace/track_trace_cargo_tracking.aspx" target="_blank" rel="noopener noreferrer">Yang Ming</a><a href="https://www.hmm21.com/e-service/general/trackNTrace/TrackNTrace.do" target="_blank" rel="noopener noreferrer">HMM</a><a href="https://arkasline.com.tr/en/online-tracking/" target="_blank" rel="noopener noreferrer">Arkas Line</a></div><h3 class="carrier-h">Air</h3><div class="track-links"><a href="https://www.turkishcargo.com/en/online-services/shipment-tracking" target="_blank" rel="noopener noreferrer">Turkish Cargo</a><a href="https://lufthansa-cargo.com/eservices/etracking" target="_blank" rel="noopener noreferrer">Lufthansa Cargo</a><a href="https://www.qrcargo.com/s/track-your-shipment" target="_blank" rel="noopener noreferrer">Qatar Airways Cargo</a><a href="https://www.skycargo.com/shipping-services/track-shipments" target="_blank" rel="noopener noreferrer">Emirates SkyCargo</a><a href="https://www.afklcargo.com/mycargo/shipment/detail" target="_blank" rel="noopener noreferrer">Air France KLM Cargo</a><a href="https://www.etihadcargo.com/en/track-and-trace" target="_blank" rel="noopener noreferrer">Etihad Cargo</a></div><h3 class="carrier-h">International parcels</h3><div class="track-links"><a href="https://www.dhl.com/tr-tr/home/tracking.html" target="_blank" rel="noopener noreferrer">DHL</a><a href="https://www.ups.com/track" target="_blank" rel="noopener noreferrer">UPS</a><a href="https://www.fedex.com/tr-tr/tracking.html" target="_blank" rel="noopener noreferrer">FedEx</a></div>
+  <p class="fine">These links open the carriers’ own tracking pages.</p>
 </aside></div></section>
   </main>
   <footer class="site-footer">
@@ -125,13 +116,7 @@
       </div>
       <div>
         <h2>Services</h2>
-        <a href="denizyolu.html">Ocean</a>
-        <a href="havayolu.html">Air</a>
-        <a href="karayolu.html">Road</a>
-        <a href="demiryolu.html">Rail</a>
-        <a href="depolama.html">Storage</a>
-        <a href="gumruk.html">Customs coordination</a>
-        <a href="proje-kargo.html">Project cargo</a>
+        <a href="karayolu.html">Road freight</a><a href="denizyolu.html">Ocean freight</a><a href="havayolu.html">Air freight</a><a href="demiryolu.html">Rail freight</a><a href="kargo.html">Parcel freight</a><a href="intermodal.html">Intermodal freight</a><a href="proje-kargo.html">Project and heavy cargo</a><a href="tersane-gemi.html">Shipyard and vessel logistics</a><a href="depolama.html">Storage and bonded warehouse</a><a href="gumruk.html">Customs coordination</a>
       </div>
       <div>
         <h2>Company</h2>
