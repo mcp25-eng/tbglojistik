@@ -624,6 +624,7 @@ function track(L) {
   ${crumbs([{ href: "index.html", label: L.ui.home }, { label: t.crumb }], L.ui.crumbs)}
   <p class="eyebrow">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1><p class="lede">${esc(t.lede)}</p>
 </div></section>
+${modeScene("track", t.h1)}
 <section class="section"><div class="container two-col"><div>
   <form class="card wizard" id="track-form" data-ajax data-subject="${attr(t.subject)}">
     <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">

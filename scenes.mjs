@@ -108,7 +108,78 @@ function trainSvg() {
 </svg>`;
 }
 
+function forkliftSvg() {
+  const boxes = [
+    `<rect x="228" y="130" width="52" height="36" fill="#c6a56b"/><rect x="228" y="130" width="52" height="36" fill="url(#vsShade)"/><rect x="250" y="130" width="8" height="36" fill="rgba(255,255,255,.35)"/>`,
+    `<rect x="282" y="130" width="54" height="36" fill="#e9edf3"/><rect x="282" y="130" width="54" height="36" fill="url(#vsShade)"/><rect x="282" y="144" width="54" height="5" fill="#e56a14"/>`,
+    `<rect x="240" y="96" width="62" height="34" fill="#a8774a"/><rect x="240" y="96" width="62" height="34" fill="url(#vsShade)"/><rect x="266" y="96" width="8" height="34" fill="rgba(255,255,255,.3)"/>`
+  ].join("");
+  return `<svg class="truck-art" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="overflow:visible">
+  <ellipse cx="190" cy="205" rx="170" ry="6" fill="#000" opacity=".5"/>
+  <rect x="198" y="30" width="8" height="166" fill="url(#vsMetal)"/><rect x="214" y="30" width="8" height="166" fill="url(#vsMetal)"/>
+  <rect x="198" y="48" width="24" height="4" fill="#46505e"/><rect x="198" y="104" width="24" height="4" fill="#46505e"/>
+  <g class="lift">
+    <rect x="206" y="112" width="14" height="70" fill="#1c2430"/>
+    <rect x="216" y="120" width="6" height="62" fill="url(#vsMetal)"/>
+    <rect x="216" y="176" width="130" height="7" fill="url(#vsMetal)"/>
+    <rect x="226" y="166" width="112" height="10" fill="#b98a55"/><rect x="226" y="166" width="112" height="10" fill="url(#vsShade)"/>
+    <rect x="248" y="168" width="14" height="8" fill="#6d4d2c"/><rect x="292" y="168" width="14" height="8" fill="#6d4d2c"/>
+    ${boxes}
+  </g>
+  <path d="M14 196V104Q14 92 28 92H70V196z" fill="#e56a14"/><path d="M14 196V104Q14 92 28 92H70V196z" fill="url(#vsShade)"/>
+  <rect x="60" y="112" width="140" height="84" rx="8" fill="url(#vsLoco)"/><rect x="60" y="148" width="140" height="8" fill="#e56a14"/>
+  <rect x="60" y="112" width="140" height="84" rx="8" fill="url(#vsShade)"/>
+  <text x="130" y="184" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif" font-weight="800" font-size="16" letter-spacing="2" fill="rgba(255,255,255,.9)">TBG</text>
+  <rect x="80" y="70" width="8" height="42" rx="3" fill="#1a2330"/><rect x="84" y="94" width="38" height="20" rx="5" fill="#222d3b"/>
+  <circle cx="156" cy="108" r="12" fill="none" stroke="#2a3340" stroke-width="3"/>
+  <rect x="84" y="36" width="4" height="58" fill="#0c2340"/><rect x="170" y="36" width="4" height="76" fill="#0c2340"/>
+  <rect x="78" y="28" width="104" height="9" rx="3" fill="#0c2340"/>
+  ${Array.from({ length: 6 }, (_, i) => `<path d="M${88 + i * 16} 29V36" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`).join("")}
+  <rect x="126" y="18" width="8" height="10" rx="2" fill="#7a5a10"/><circle class="beacon" cx="130" cy="17" r="6" fill="#ffb02e"/>
+  <rect x="168" y="124" width="10" height="7" rx="2" fill="#fffaf0"/>
+  ${wheelSet(176, 180, 24)}${wheelSet(48, 187, 17)}
+</svg>`;
+}
+
+const ICONS = {
+  box: `<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>`,
+  truck: `<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>`,
+  ship: `<path d="M3 16l2.2 4h13.6L21 16l-9-3zM12 13V5h5v4M7 10h5"/>`,
+  train: `<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/>`,
+  check: `<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>`
+};
+
+function warehouseHtml() {
+  return `<div class="wh-racks" aria-hidden="true"></div>
+  <div class="ms-ground" aria-hidden="true"><i class="lane"></i></div>
+  <div class="ms-v"><div class="ms-inner">${forkliftSvg()}</div></div>`;
+}
+
+function customsHtml() {
+  const docs = [0, 1, 2, 3]
+    .map((k) => `<div class="cu-doc" style="--k:${k}"><b></b><i></i><i></i><i></i><i></i><span class="cu-mark">TBG</span></div>`)
+    .join("");
+  return `<div class="cu-wm" aria-hidden="true"></div>
+  <div class="cu-stamp" aria-hidden="true"><s></s><u></u><em></em></div>
+  <div class="cu-docs" aria-hidden="true">${docs}</div>
+  <div class="cu-belt" aria-hidden="true"></div>`;
+}
+
+function trackHtml() {
+  const nodes = ["box", "truck", "ship", "train", "check"]
+    .map((n, i) => `<span class="tk-node" style="--i:${i};left:${i * 25}%"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg></span>`)
+    .join("");
+  return `<div class="tk-route" aria-hidden="true">
+    <i class="tk-line"></i><i class="tk-fill"></i>
+    ${nodes}
+    <div class="tk-pin"><svg viewBox="0 0 64 36" width="64" height="36"><rect x="2" y="2" width="60" height="30" rx="3" fill="#e56a14"/><rect x="2" y="2" width="60" height="30" rx="3" fill="url(#vsShade)"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${10 + i * 6} 5V29" stroke="rgba(0,0,0,.2)" stroke-width="1.4"/>`).join("")}<rect x="2" y="2" width="6" height="30" fill="#b9490a"/><rect x="56" y="2" width="6" height="30" fill="#b9490a"/><rect x="16" y="33" width="6" height="3" fill="#0a0d12"/><rect x="42" y="33" width="6" height="3" fill="#0a0d12"/></svg></div>
+  </div>`;
+}
+
 const KINDS = {
+  wh: { html: warehouseHtml, defs: SCENE_DEFS },
+  customs: { html: customsHtml, defs: "" },
+  track: { html: trackHtml, defs: SCENE_DEFS },
   road: { svg: () => truckSvg({ brand: true }), defs: TRUCK_DEFS },
   sea: { svg: shipSvg, defs: SCENE_DEFS },
   air: { svg: planeSvg, defs: SCENE_DEFS },
@@ -124,7 +195,9 @@ export const SERVICE_SCENE = {
   "tersane-gemi.html": "sea",
   "havayolu.html": "air",
   "demiryolu.html": "rail",
-  "intermodal.html": "rail"
+  "intermodal.html": "rail",
+  "depolama.html": "wh",
+  "gumruk.html": "customs"
 };
 
 export const LANE_SCENE = {
@@ -142,11 +215,14 @@ export const LANE_SCENE = {
 export function modeScene(kind, label = "") {
   const k = KINDS[kind];
   if (!k) return "";
+  const inner = k.html
+    ? k.html()
+    : `<div class="ms-ground" aria-hidden="true"><i class="lane"></i></div>
+  <div class="ms-v"><div class="ms-inner">${k.svg()}</div></div>`;
   return `
 ${k.defs}
 <section class="mode-scene ms-${kind}" role="img" aria-label="${label.replace(/"/g, "&quot;")}">
   <div class="fog fog-a" aria-hidden="true"></div>
-  <div class="ms-ground" aria-hidden="true"><i class="lane"></i></div>
-  <div class="ms-v"><div class="ms-inner">${k.svg()}</div></div>
+  ${inner}
 </section>`;
 }
