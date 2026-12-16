@@ -149,6 +149,82 @@ const ICONS = {
   check: `<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>`
 };
 
+const SECTOR_ICONS = [
+  ICONS.ship,
+  `<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>`,
+  `<path d="M3 15l1.6-5A2 2 0 0 1 6.5 8.5h11a2 2 0 0 1 1.9 1.5L21 15v3H3z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>`,
+  `<path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3M7.5 15h9"/>`,
+  `<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="16" r="3"/>`,
+  `<path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/>`,
+  `<path d="M12 7c-2-2-7-1-7 5 0 4 3 9 7 8 4 1 7-4 7-8 0-6-5-7-7-5zM12 7c0-2 1-4 3-4"/>`,
+  `<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>`,
+  `<path d="M4 21V9l8-5 8 5v12zM9 21v-6h6v6M8 11h2M14 11h2"/>`,
+  `<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>`,
+  `<circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.5 12h11L21 7H6"/>`,
+  `<path d="M6 3h12M6 21h12M6 3c-2 4-2 14 0 18M18 3c2 4 2 14 0 18M7 8h10M7 16h10"/>`
+];
+
+function sectorsHtml() {
+  const tile = (path, i) => `<span class="sc-tile" style="--i:${i}"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
+  const row = (list, cls) => {
+    const set = [0, 1, 2].flatMap(() => list).map((p, i) => tile(p, i)).join("");
+    return `<div class="sc-row ${cls}"><div class="sc-track">${set}${set}</div></div>`;
+  };
+  return `<div class="sc-rows" aria-hidden="true">${row(SECTOR_ICONS.slice(0, 6), "")}${row(SECTOR_ICONS.slice(6), "rev")}</div>`;
+}
+
+const TERMS = ["FCL", "LCL", "FTL", "LTL", "EXW", "FOB", "CIF", "DAP", "DDP", "B/L", "AWB", "CMR", "ATR", "EUR.1", "ADR", "IMO"];
+
+function guideHtml() {
+  const chip = (t, i) => `<span class="gd-chip${i % 5 === 0 ? " hot" : ""}">${t}</span>`;
+  const row = (list, cls) => {
+    const set = [0, 1, 2].flatMap(() => list).map(chip).join("");
+    return `<div class="gd-row ${cls}"><div class="gd-track">${set}${set}</div></div>`;
+  };
+  return `<div class="gd-grid" aria-hidden="true"></div><div class="gd-rows" aria-hidden="true">${row(TERMS.slice(0, 8), "")}${row(TERMS.slice(8), "rev")}</div>`;
+}
+
+function bridgesHtml() {
+  const hangers = [];
+  for (let x = 330; x <= 880; x += 22) {
+    const y = 130 - 90 * Math.pow((x - 600) / 293, 2);
+    hangers.push(`<path d="M${x} ${y.toFixed(1)}V168"/>`);
+  }
+  // side spans: quadratic beziers (0,168)-(150,80)-(307,40); solve y for a given x
+  const sideY = (x) => {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 30; i++) {
+      const t = (lo + hi) / 2;
+      const bx = 2 * (1 - t) * t * 150 + t * t * 307;
+      if (bx < x) lo = t; else hi = t;
+    }
+    const t = (lo + hi) / 2;
+    return (1 - t) * (1 - t) * 168 + 2 * (1 - t) * t * 80 + t * t * 40;
+  };
+  for (let x = 20; x < 300; x += 28) hangers.push(`<path d="M${x} ${sideY(x).toFixed(1)}V168"/>`);
+  for (let x = 910; x < 1200; x += 28) hangers.push(`<path d="M${x} ${sideY(1200 - x).toFixed(1)}V168"/>`);
+  return `<svg class="br-art" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="brWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14466f"/><stop offset="1" stop-color="#04101e"/></linearGradient>
+    <linearGradient id="brDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f86a6"/><stop offset="1" stop-color="#26364d"/></linearGradient></defs>
+    <rect x="0" y="210" width="1200" height="90" fill="url(#brWater)"/>
+    <g stroke="rgba(190,205,225,.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke">${hangers.join("")}</g>
+    <path d="M0 168Q150 80 307 40Q600 220 893 40Q1050 80 1200 168" stroke="#aebdd2" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"/>
+    <rect x="300" y="36" width="14" height="190" fill="url(#brDeck)"/><rect x="886" y="36" width="14" height="190" fill="url(#brDeck)"/>
+    <rect x="292" y="34" width="30" height="6" fill="#aebdd2"/><rect x="878" y="34" width="30" height="6" fill="#aebdd2"/>
+    <rect x="0" y="168" width="1200" height="9" fill="url(#brDeck)"/>
+    <rect x="0" y="176" width="1200" height="4" fill="#0b1626"/>
+    <rect x="300" y="210" width="14" height="4" fill="#0b1626"/><rect x="886" y="210" width="14" height="4" fill="#0b1626"/>
+  </svg>`;
+}
+
+function aboutHtml() {
+  return `${bridgesHtml()}
+  <div class="ms-v v-plane"><div class="ms-inner">${planeSvg()}</div></div>
+  <div class="ms-v v-ship"><div class="ms-inner">${shipSvg()}</div></div>
+  <div class="ms-v v-truck"><div class="ms-inner">${truckSvg({ brand: false })}</div></div>`;
+}
+
 function warehouseHtml() {
   return `<div class="wh-racks" aria-hidden="true"></div>
   <div class="ms-ground" aria-hidden="true"><i class="lane"></i></div>
@@ -177,6 +253,9 @@ function trackHtml() {
 }
 
 const KINDS = {
+  about: { html: aboutHtml, defs: SCENE_DEFS + TRUCK_DEFS },
+  sectors: { html: sectorsHtml, defs: "" },
+  guide: { html: guideHtml, defs: "" },
   wh: { html: warehouseHtml, defs: SCENE_DEFS },
   customs: { html: customsHtml, defs: "" },
   track: { html: trackHtml, defs: SCENE_DEFS },

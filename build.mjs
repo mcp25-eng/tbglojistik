@@ -479,6 +479,7 @@ function about(L) {
   ${crumbs([{ href: "index.html", label: L.ui.home }, { label: L.ui.about }], L.ui.crumbs)}
   <p class="eyebrow">${esc(a.kicker)}</p><h1>${esc(a.h1)}</h1><p class="lede">${esc(a.lede)}</p>
 </div></section>
+${modeScene("about", a.h1)}
 <article class="prose"><div class="container split"><div>
   ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
   <h2>${esc(a.how)}</h2>
@@ -497,6 +498,7 @@ function sectors(L) {
   ${crumbs([{ href: "index.html", label: L.ui.home }, { label: L.ui.sectors }], L.ui.crumbs)}
   <p class="eyebrow">${esc(s.kicker)}</p><h1>${esc(s.h1)}</h1><p class="lede">${esc(s.lede)}</p>
 </div></section>
+${modeScene("sectors", s.h1)}
 <section class="section"><div class="container sector-grid">
   ${s.items.map((item) => `<article class="sector"><strong>${esc(item.h)}</strong><p>${esc(item.p)}</p></article>`).join("")}
 </div></section>
@@ -718,6 +720,7 @@ function blogIndex(L) {
   ${crumbs([{ href: "index.html", label: L.ui.home }, { label: L.ui.guide }], L.ui.crumbs)}
   <p class="eyebrow">${esc(b.kicker)}</p><h1>${esc(b.h1)}</h1><p class="lede">${esc(b.lede)}</p>
 </div></section>
+${modeScene("guide", b.h1)}
 <section class="section"><div class="container cards-3">
   ${L.posts.map((post) => `<a class="post-card" href="${post.file}"><img src="${A}assets/img/${post.photo}" alt=""><span>${esc(post.cardTag)}</span><h3>${esc(post.cardTitle)}</h3><p>${esc(post.cardText)}</p></a>`).join("")}
 </div></section>`;
