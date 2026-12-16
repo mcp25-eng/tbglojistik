@@ -149,7 +149,7 @@ const ICONS = {
   check: `<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>`
 };
 
-const SECTOR_ICONS = [
+export const SECTOR_ICONS = [
   ICONS.ship,
   `<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>`,
   `<path d="M3 15l1.6-5A2 2 0 0 1 6.5 8.5h11a2 2 0 0 1 1.9 1.5L21 15v3H3z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>`,

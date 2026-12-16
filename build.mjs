@@ -4,7 +4,15 @@ import tr from "./lang/tr.mjs";
 import en from "./lang/en.mjs";
 import zh from "./lang/zh.mjs";
 import { TRUCK_DEFS, truckSvg } from "./truck.mjs";
-import { modeScene, SERVICE_SCENE, LANE_SCENE } from "./scenes.mjs";
+import { modeScene, SERVICE_SCENE, LANE_SCENE, SECTOR_ICONS } from "./scenes.mjs";
+
+// Icon index per card, for the home list and for the sectors page list.
+const HOME_SECTOR_ICON = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const PAGE_SECTOR_ICON = [0, 2, 1, 4, 3, 11, 8, 9, 5, 6, 7, 10];
+function sectorCard(item, i, order) {
+  const icon = SECTOR_ICONS[order[i] ?? 0];
+  return `<article class="sector sector-card"><span class="sector-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><div class="sector-body"><strong>${esc(item.h)}</strong><p>${esc(item.p)}</p></div><span class="sector-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span></article>`;
+}
 
 const BUILD_V = Date.now().toString(36);
 
@@ -391,7 +399,7 @@ ${roadScene(L)}
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="section-head reveal"><p class="eyebrow">${esc(h.secKicker)}</p><h2>${esc(h.secTitle)}</h2><p>${esc(h.secText)}</p></div>
-    <div class="sector-grid">${h.sectors.map((s) => `<article class="sector"><strong>${esc(s.h)}</strong><p>${esc(s.p)}</p></article>`).join("")}</div>
+    <div class="sector-grid">${h.sectors.map((s, i) => sectorCard(s, i, HOME_SECTOR_ICON)).join("")}</div>
     <p style="margin-top:18px"><a class="btn btn-line" href="sektorler.html">${esc(h.sectorsBtn)}</a></p>
   </div>
 </section>
@@ -500,7 +508,7 @@ function sectors(L) {
 </div></section>
 ${modeScene("sectors", s.h1)}
 <section class="section"><div class="container sector-grid">
-  ${s.items.map((item) => `<article class="sector"><strong>${esc(item.h)}</strong><p>${esc(item.p)}</p></article>`).join("")}
+  ${s.items.map((item, i) => sectorCard(item, i, PAGE_SECTOR_ICON)).join("")}
 </div></section>
 <section class="section" style="padding-top:0"><div class="container"><div class="sector-close">
   <h2>${esc(s.closeH)}</h2>

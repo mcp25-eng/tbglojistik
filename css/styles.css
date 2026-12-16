@@ -1344,3 +1344,46 @@ body.leaving { animation-duration: .42s; }
   .ms-about .v-plane { left: 60%; }
   .ms-about .v-ship { left: 14%; }
 }
+
+/* ---- Sector cards ---- */
+.sector-grid { gap: 18px; }
+.sector-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: flex-start; gap: 18px;
+  padding: 24px 26px 24px 22px;
+  background: linear-gradient(135deg, #fff 0%, #fbf8f2 100%);
+  border: 1px solid rgba(7,21,37,.08);
+  border-radius: 20px;
+}
+.sector-card::before {
+  content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--orange), #c6a56b);
+  transform: scaleY(.35); transform-origin: center; opacity: .55;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.sector-card:hover::before { transform: scaleY(1); opacity: 1; }
+.sector-ico {
+  flex: none; display: grid; place-items: center;
+  width: 54px; height: 54px; border-radius: 16px;
+  color: #e9cf9c;
+  background: radial-gradient(circle at 30% 20%, #1d3f6e, #0a1f3a 70%);
+  box-shadow: 0 10px 22px rgba(7,21,37,.22), inset 0 1px 0 rgba(255,255,255,.14);
+  transition: transform .3s ease, background .3s ease, color .3s ease;
+}
+.sector-ico svg { width: 26px; height: 26px; }
+.sector-card:hover .sector-ico { transform: rotate(-6deg) scale(1.06); color: #fff; background: radial-gradient(circle at 30% 20%, #f08a3c, #d4560e 75%); }
+.sector-body { min-width: 0; }
+.sector-body strong { margin-bottom: 6px; font-size: 1.12rem; }
+.sector-body p { margin: 0; font-size: .95rem; line-height: 1.55; }
+.sector-no {
+  position: absolute; right: 18px; top: 8px; z-index: -1;
+  font: 800 3.4rem/1 var(--display); letter-spacing: -.04em;
+  color: rgba(7,21,37,.045); transition: color .3s ease;
+}
+.sector-card:hover .sector-no { color: rgba(229,106,20,.12); }
+@media (max-width: 560px) {
+  .sector-card { padding: 20px 18px 20px 16px; gap: 14px; }
+  .sector-ico { width: 46px; height: 46px; border-radius: 14px; }
+  .sector-ico svg { width: 22px; height: 22px; }
+  .sector-no { font-size: 2.6rem; }
+}
