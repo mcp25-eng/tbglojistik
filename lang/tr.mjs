@@ -104,6 +104,21 @@ export default {
     waRows: "Mod=mod;Yükleme=yukleme;Teslim=teslim",
     waBtn: "E-posta ile yaz",
     marquee: "Yalova · Gemlik · Ambarlı · İstanbul · Kocaeli · Mersin · İzmir · Hamburg · Rotterdam · Pire · Shanghai · Ningbo · Busan · Jebel Ali · New York ·  ",
+    road: {
+      kicker: "Yolda",
+      title: "Yükünüz hareket halinde, dosyanız tek masada.",
+      text: "Karayolu, denizyolu, havayolu ve demiryolunu aynı dosyada planlıyoruz. Yükünüzün bölümlerini seçin, hangi hizmetin devreye gireceğini görün.",
+      panel: "Yük bölümleri",
+      alt: "TBG tırı yolda ilerliyor",
+      tiles: [
+        { h: "Karayolu", p: "Komple ve parsiyel" },
+        { h: "Denizyolu", p: "FCL ve LCL" },
+        { h: "Havayolu", p: "Zaman hassas yük" },
+        { h: "Demiryolu", p: "Raylı çözümler" },
+        { h: "Depolama", p: "İş ortağı depolarla" },
+        { h: "Gümrük", p: "Müşavir iş ortaklarıyla" }
+      ]
+    },
     brandKicker: "01 — Marka",
     brandTitle: "Üç köprü, sınırsız lojistik çözüm.",
     brandText: "Yalova’nın stratejik konumundan aldığımız güçle Türkiye’yi dünyaya bağlıyoruz. Yurt içi ve uluslararası taşımacılıkta yükünüzün özelliklerine, teslimat süresine ve maliyet hedeflerinize uygun, entegre lojistik çözümleri sunuyoruz.",

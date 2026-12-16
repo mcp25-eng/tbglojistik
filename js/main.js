@@ -29,8 +29,43 @@
     if (next.pathname === location.pathname && next.search === location.search) return;
     event.preventDefault();
     document.body.classList.add("leaving");
-    setTimeout(() => { location.href = link.href; }, 320);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const truck = document.createElement("div");
+      truck.className = "leave-truck";
+      truck.innerHTML = "<i></i>";
+      document.documentElement.appendChild(truck);
+    }
+    setTimeout(() => { location.href = link.href; }, 420);
   });
+
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    document.body.classList.remove("leaving");
+    document.querySelectorAll(".leave-truck").forEach((el) => el.remove());
+  });
+
+  const road = document.querySelector("#road-scene");
+  if (road) {
+    const tiles = road.querySelectorAll(".cargo-tile");
+    let current = 0;
+    let hold = false;
+    const show = (i) => { current = i; road.dataset.active = String(i); };
+    const timer = setInterval(() => {
+      if (!hold && road.classList.contains("live")) show((current + 1) % tiles.length);
+    }, 2600);
+    tiles.forEach((tile, i) => {
+      ["mouseenter", "focus"].forEach((name) => tile.addEventListener(name, () => { hold = true; show(i); }));
+      ["mouseleave", "blur"].forEach((name) => tile.addEventListener(name, () => { hold = false; }));
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => road.classList.toggle("live", entry.isIntersecting));
+      }, { threshold: 0.05 }).observe(road);
+    } else {
+      road.classList.add("live");
+    }
+    window.addEventListener("pagehide", () => clearInterval(timer));
+  }
   const header = document.querySelector(".site-header");
   const burger = document.querySelector("#burger");
   const nav = document.querySelector("#nav");

@@ -104,6 +104,21 @@ export default {
     waRows: "Mode=mod;Loading=yukleme;Delivery=teslim",
     waBtn: "Write by email",
     marquee: "Yalova · Gemlik · Ambarli · Istanbul · Kocaeli · Mersin · Izmir · Hamburg · Rotterdam · Piraeus · Shanghai · Ningbo · Busan · Jebel Ali · New York ·  ",
+    road: {
+      kicker: "On the road",
+      title: "Your cargo is moving, your file sits on one desk.",
+      text: "We plan road, sea, air and rail in a single file. Pick a section of the load and see which service steps in.",
+      panel: "Cargo sections",
+      alt: "A TBG truck driving along the road",
+      tiles: [
+        { h: "Road", p: "Full and part loads" },
+        { h: "Sea", p: "FCL and LCL" },
+        { h: "Air", p: "Time-critical cargo" },
+        { h: "Rail", p: "Rail solutions" },
+        { h: "Storage", p: "Via partner warehouses" },
+        { h: "Customs", p: "With partner brokers" }
+      ]
+    },
     brandKicker: "01 — Brand",
     brandTitle: "Three bridges, logistics without a limit on the plan.",
     brandText: "From Yalova’s position we connect Türkiye with the world. Domestic and international transport is planned around the cargo, the delivery time and the cost you are aiming for.",

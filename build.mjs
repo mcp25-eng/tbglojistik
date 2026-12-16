@@ -3,6 +3,7 @@ import path from "path";
 import tr from "./lang/tr.mjs";
 import en from "./lang/en.mjs";
 import zh from "./lang/zh.mjs";
+import { TRUCK_DEFS, truckSvg } from "./truck.mjs";
 
 const SITE = "https://tbglojistik.com";
 const mail = "operation@tbglojistik.com";
@@ -240,6 +241,49 @@ function layout(lang, page) {
 `;
 }
 
+const ROAD_ICONS = [
+  `<path d="M8 3 5 21M16 3l3 18M12 4v3M12 10.5v3M12 17v3"/>`,
+  `<path d="M3 16l2.2 4h13.6L21 16l-9-3zM12 13V5h5v4M7 10h5"/>`,
+  `<path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/>`,
+  `<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/>`,
+  `<path d="M3 10l9-6 9 6v10H3zM8 20v-6h8v6"/>`,
+  `<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 13.5l2 2 3.5-4"/>`
+];
+const ROAD_LINKS = ["karayolu.html", "denizyolu.html", "havayolu.html", "demiryolu.html", "depolama.html", "gumruk.html"];
+
+function roadScene(L) {
+  const r = L.home.road;
+  return `
+${TRUCK_DEFS}
+<section class="road-scene" id="road-scene" data-active="0">
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="fog fog-a" aria-hidden="true"></div>
+  <div class="fog fog-b" aria-hidden="true"></div>
+  <div class="container road-top">
+    <div class="road-copy reveal">
+      <p class="eyebrow">${esc(r.kicker)}</p>
+      <h2>${esc(r.title)}</h2>
+      <p class="lede">${esc(r.text)}</p>
+      <p class="road-cta"><a class="btn btn-orange" href="hizmetler.html">${esc(L.ui.allServices)}</a></p>
+    </div>
+    <div class="cargo-panel reveal">
+      <p class="cargo-tab"><span>${esc(r.panel)}</span></p>
+      <div class="cargo-tiles">
+        ${r.tiles.map((t, i) => `<a class="cargo-tile" href="${ROAD_LINKS[i]}" data-i="${i}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ROAD_ICONS[i]}</svg><strong>${esc(t.h)}</strong><span>${esc(t.p)}</span></a>`).join("")}
+      </div>
+    </div>
+  </div>
+  <div class="road-stage" role="img" aria-label="${attr(r.alt)}">
+    <div class="truck truck-far" aria-hidden="true"><div class="flip">${truckSvg({ brand: false })}</div></div>
+    <div class="road-ground" aria-hidden="true"><i class="lane"></i></div>
+    <div class="truck truck-main">
+      ${truckSvg({ zones: true })}
+      <div class="refl" aria-hidden="true">${truckSvg()}</div>
+    </div>
+  </div>
+</section>`;
+}
+
 function home(L) {
   const A = assetOf(L);
   const h = L.home;
@@ -288,6 +332,7 @@ function home(L) {
   </div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><p>${esc(h.marquee)}</p><p>${esc(h.marquee)}</p></div></div>
+${roadScene(L)}
 <section class="section">
   <div class="container">
     <div class="section-head reveal"><p class="eyebrow">${esc(h.brandKicker)}</p><h2>${esc(h.brandTitle)}</h2><p>${esc(h.brandText)}</p></div>
