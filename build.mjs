@@ -83,7 +83,9 @@ function orgLd(lang) {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
+    "@id": ORG_ID,
     name: "TBG Logistics",
+    contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: mail, availableLanguage: ["Turkish", "English", "Chinese"] },
     legalName,
     alternateName: "Three Bridges Global",
     url: locOf(lang, "index.html"),
@@ -101,6 +103,101 @@ function orgLd(lang) {
     description: lang.orgDescription
   });
 }
+const ORG_ID = SITE + "/#organization";
+function orgRef(lang) {
+  return { "@type": "Organization", "@id": ORG_ID, name: "TBG Logistics", url: SITE + "/", logo: SITE + "/assets/logo.png" };
+}
+function ld(obj) {
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...obj })}</script>`;
+}
+function breadcrumbLd(lang, page) {
+  const nav = (page.body.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/) || [])[1];
+  if (!nav) return "";
+  const items = [...nav.matchAll(/<a href="([^"]+)">([^<]*)<\/a>|<span>([^<]*)<\/span>/g)].map((m) => (
+    m[1] ? { name: m[2], url: locOf(lang, m[1]) } : { name: m[3], url: page.url }
+  ));
+  if (items.length < 2) return "";
+  const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  return ld({
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: unesc(it.name), item: it.url }))
+  });
+}
+function pageLd(lang, page) {
+  const out = [];
+  const h1 = unescHtml((page.body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || page.title);
+  const image = page.photo ? `${SITE}/assets/img/${page.photo}` : `${SITE}/assets/img/hero.jpg`;
+  if (page.kind === "service" || page.kind === "lane") {
+    out.push(ld({
+      "@type": "Service",
+      name: h1,
+      description: page.description,
+      inLanguage: lang.htmlLang,
+      url: page.url,
+      image,
+      provider: orgRef(lang),
+      areaServed: page.kind === "lane" ? h1 : "Worldwide",
+      serviceType: page.kind === "lane" ? "Freight transport" : h1
+    }));
+  }
+  if (page.kind === "post") {
+    out.push(ld({
+      "@type": "Article",
+      headline: h1,
+      description: page.description,
+      inLanguage: lang.htmlLang,
+      image,
+      mainEntityOfPage: page.url,
+      author: orgRef(lang),
+      publisher: orgRef(lang)
+    }));
+  }
+  if (page.file === "index.html") {
+    out.push(ld({ "@type": "WebSite", name: "TBG Logistics", alternateName: ["TBG Lojistik", "Three Bridges Global"], url: locOf(lang, "index.html"), inLanguage: lang.htmlLang, publisher: orgRef(lang) }));
+  }
+  const bc = breadcrumbLd(lang, page);
+  if (bc) out.push(bc);
+  return out.join("\n  ");
+}
+function unescHtml(s) {
+  return s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+}
+
+// Title / description clean-up applied to every page.
+const DESC_TAIL = {
+  tr: " Yalova merkezli TBG Logistics’ten yazılı teklif alın.",
+  en: " Request a written quote from TBG Logistics, based in Yalova.",
+  zh: "向位于亚洛瓦的 TBG Logistics 索取书面报价。"
+};
+const POST_TAIL = {
+  tr: " TBG Logistics lojistik rehberi.",
+  en: " A logistics guide from TBG Logistics.",
+  zh: "TBG Logistics 物流指南。"
+};
+const LANE_TITLE = {
+  tr: (n) => `${n} Lojistik ve Taşımacılık`,
+  en: (n) => `${n} freight and logistics`,
+  zh: (n) => `${n}物流与运输`
+};
+function seoText(lang, page) {
+  let title = page.title;
+  let description = page.description;
+  const suffix = " | TBG Logistics";
+  if (page.kind === "lane" && title.endsWith(suffix)) {
+    title = LANE_TITLE[lang.id](title.slice(0, -suffix.length)) + suffix;
+  }
+  const isZh = lang.id === "zh";
+  const limit = isZh ? 40 : 60;
+  if ([...title].length > limit && title.endsWith(suffix)) title = title.slice(0, -suffix.length);
+  const min = isZh ? 50 : 100;
+  if (!page.robots && [...description].length < min) {
+    const tail = (page.kind === "post" ? POST_TAIL : DESC_TAIL)[lang.id];
+    const room = isZh ? 100 : 165;
+    if ([...description + tail].length <= room) description += tail;
+  }
+  return { title, description };
+}
+
 function faqLd(L) {
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -120,7 +217,8 @@ function layout(lang, page) {
   const cur = (key) => page.active === key ? ' aria-current="page"' : "";
   const serviceKeys = new Set(["services", ...lang.services.map((item) => item.active)]);
   const hizmet = serviceKeys.has(page.active) ? ' aria-current="page"' : "";
-  const robots = page.robots || "index,follow,max-image-preview:large";
+  const robots = page.robots || "index,follow,max-image-preview:large,max-snippet:-1";
+  const ogImage = `${SITE}/assets/img/${page.photo || "hero.jpg"}`;
   const alternates = languages.map((item) => `<link rel="alternate" hreflang="${item.htmlLang}" href="${locOf(item, page.file)}">`).join("\n  ");
   const langs = languages.map((item) => {
     const current = item.id === lang.id ? ' aria-current="page"' : "";
@@ -149,11 +247,17 @@ function layout(lang, page) {
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${lang.locale}">
   <meta property="og:site_name" content="TBG Logistics">
-  <meta property="og:title" content="${attr(page.title)}">
+  <meta property="og:title" content="${attr(page.fullTitle || page.title)}">
   <meta property="og:description" content="${attr(page.description)}">
   <meta property="og:url" content="${page.url}">
-  <meta property="og:image" content="${SITE}/assets/img/hero.jpg">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="933">
+  <meta property="og:image:alt" content="${attr(page.fullTitle || page.title)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${attr(page.fullTitle || page.title)}">
+  <meta name="twitter:description" content="${attr(page.description)}">
+  <meta name="twitter:image" content="${ogImage}">
   <link rel="icon" href="${A}assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="${A}assets/favicon.png">
   <link rel="manifest" href="${A}site.webmanifest">
@@ -162,6 +266,7 @@ function layout(lang, page) {
   <link href="${fonts(lang)}" rel="stylesheet">
   <link rel="stylesheet" href="${A}css/styles.css?v=${BUILD_V}">
   ${page.extra || ""}
+  ${pageLd(lang, page)}
 </head>
 <body data-form-error="${attr(ui.formError)}">
   <div class="intro" id="intro" aria-hidden="true">
@@ -839,10 +944,17 @@ function pagesOf(L) {
     { file: "tesekkurler.html", title: L.thanks.title, description: L.thanks.description, active: "", robots: "noindex,follow", body: thanks(L) },
     { file: "404.html", title: L.notFound.title, description: L.notFound.description, active: "", robots: "noindex,follow", body: notFound(L) }
   ];
-  L.services.forEach((item) => pages.push({ file: item.file, title: item.title, description: item.description, active: item.active, body: servicePage(L, item) }));
-  L.lanes.forEach((item) => pages.push({ file: item.file, title: item.title, description: item.description, active: "lanes", body: lanePage(L, item) }));
-  L.posts.forEach((item) => pages.push({ file: item.file, title: item.title, description: item.description, active: "blog", body: article(L, item) }));
-  return pages.map((page) => ({ ...page, url: url(page.file) }));
+  L.services.forEach((item) => pages.push({ file: item.file, title: item.title, description: item.description, active: item.active, kind: "service", photo: item.photo, body: servicePage(L, item) }));
+  L.lanes.forEach((item) => pages.push({ file: item.file, title: item.title, description: item.description, active: "lanes", kind: "lane", photo: item.photo, body: lanePage(L, item) }));
+  L.posts.forEach((item) => pages.push({ file: item.file, title: item.title, description: item.description, active: "blog", kind: "post", photo: item.photo, body: article(L, item) }));
+  return pages.map((page) => {
+    const full = { ...page, url: url(page.file), shortTitle: page.title };
+    const seo = seoText(L, full);
+    full.fullTitle = page.title;
+    full.title = seo.title;
+    full.description = seo.description;
+    return full;
+  });
 }
 
 const sitemapRows = [];
