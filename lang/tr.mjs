@@ -51,6 +51,7 @@ export default {
     waHello: "Merhaba, TBG Lojistik hakkında bilgi almak istiyorum.",
     waSend: "E-posta ile gönder",
     crumbs: "Sayfa yolu",
+    formMail: "E-posta uygulamanızla gönderin",
     formError: "Form şu an iletilemedi. {message} Dilerseniz operation@tbglojistik.com adresine yazın. İlk kurulumda bu adrese gelen onay postasını da kontrol edin.",
     summary: { mod: "Mod", load: "Yükleme", deliver: "Teslim", inco: "Incoterms", goods: "Mal", weight: "Ölçüler" },
     ctaEyebrow: "Operasyon masası",

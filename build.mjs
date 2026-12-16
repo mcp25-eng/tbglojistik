@@ -268,7 +268,7 @@ function layout(lang, page) {
   ${page.extra || ""}
   ${pageLd(lang, page)}
 </head>
-<body data-form-error="${attr(ui.formError)}">
+<body data-form-error="${attr(ui.formError)}" data-form-mail="${attr(ui.formMail)}">
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro-card">
       <img src="${A}assets/logo.png" alt="TBG Lojistik — Three Bridges Global">

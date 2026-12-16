@@ -167,12 +167,25 @@
     data.set("_subject", form.dataset.subject || "TBG Lojistik — Web sitesi formu");
     data.set("_template", "table");
     data.set("_captcha", "false");
-    const res = await fetch("https://formsubmit.co/ajax/operation@tbglojistik.com", {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: data
-    });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    let res;
+    try {
+      res = await fetch("https://formsubmit.co/ajax/operation@tbglojistik.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+        signal: ctrl.signal
+      });
+    } catch (err) {
+      throw new Error(err && err.name === "AbortError" ? "" : "");
+    } finally {
+      clearTimeout(timer);
+    }
     const payload = await res.json().catch(() => ({}));
+    if (res.ok && payload && (payload.success === false || payload.success === "false")) {
+      throw new Error(payload.message || "Gönderilemedi");
+    }
     if (!res.ok) {
       const message = payload.message || "Gönderilemedi";
       throw new Error(message);
@@ -191,7 +204,22 @@
     if (!slot) return;
     slot.hidden = false;
     const fallback = "Form şu an iletilemedi. {message}";
-    slot.textContent = (document.body.dataset.formError || fallback).replace("{message}", error.message);
+    slot.textContent = (document.body.dataset.formError || fallback).replace("{message} ", error.message ? error.message + " " : "").replace("{message}", error.message);
+    slot.append(" ");
+    const lines = [];
+    new FormData(form).forEach((value, key) => {
+      if (key.startsWith("_") || (value instanceof File) || !String(value).trim()) return;
+      const field = form.querySelector(`[name="${key}"]`);
+      const label = field && field.closest("label") ? field.closest("label").childNodes[0].textContent.trim() : key;
+      lines.push(`${label || key}: ${value}`);
+    });
+    const subject = form.dataset.subject || "TBG Lojistik — Web sitesi formu";
+    const a = document.createElement("a");
+    a.className = "btn btn-navy send-mail";
+    a.href = `mailto:operation@tbglojistik.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    a.textContent = document.body.dataset.formMail || "E-posta uygulamanızla gönderin";
+    slot.querySelector(".send-mail")?.remove();
+    slot.append(document.createElement("br"), a);
   }
 
   document.querySelectorAll("form[data-ajax]").forEach((form) => {

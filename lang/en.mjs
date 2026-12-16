@@ -51,6 +51,7 @@ export default {
     waHello: "Hello, I would like information about TBG Logistics.",
     waSend: "Send by email",
     crumbs: "Breadcrumb",
+    formMail: "Send with your email app",
     formError: "The form could not be sent. {message} You can write to operation@tbglojistik.com. On first setup, also check the confirmation email sent to that address.",
     summary: { mod: "Mode", load: "Loading", deliver: "Delivery", inco: "Incoterms", goods: "Goods", weight: "Dimensions" },
     ctaEyebrow: "Operations desk",

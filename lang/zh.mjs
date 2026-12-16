@@ -51,6 +51,7 @@ export default {
     waHello: "您好，我想了解 TBG Logistics。",
     waSend: "通过邮件发送",
     crumbs: "页面路径",
+    formMail: "用邮件应用发送",
     formError: "表单暂时未能发送。{message} 您可以写信到 operation@tbglojistik.com。首次使用时，也请查看发到该地址的确认邮件。",
     summary: { mod: "方式", load: "装货", deliver: "交货", inco: "Incoterms", goods: "货物", weight: "尺寸" },
     ctaEyebrow: "操作台",
