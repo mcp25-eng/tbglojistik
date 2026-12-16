@@ -5,6 +5,8 @@ import en from "./lang/en.mjs";
 import zh from "./lang/zh.mjs";
 import { TRUCK_DEFS, truckSvg } from "./truck.mjs";
 
+const BUILD_V = Date.now().toString(36);
+
 const SITE = "https://tbglojistik.com";
 const mail = "operation@tbglojistik.com";
 const legalName = "TBG LOJİSTİK TİCARET LİMİTED ŞİRKETİ";
@@ -149,7 +151,7 @@ function layout(lang, page) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="${fonts(lang)}" rel="stylesheet">
-  <link rel="stylesheet" href="${A}css/styles.css">
+  <link rel="stylesheet" href="${A}css/styles.css?v=${BUILD_V}">
   ${page.extra || ""}
 </head>
 <body data-form-error="${attr(ui.formError)}">
@@ -235,7 +237,7 @@ function layout(lang, page) {
     <p>${esc(ui.cookieBefore)} <a href="cerez.html">${esc(ui.cookieLink)}</a>${esc(ui.cookieAfter)}</p>
     <button id="cookie-ok" type="button">${esc(ui.cookieOk)}</button>
   </div>
-  <script src="${A}js/main.js"></script>
+  <script src="${A}js/main.js?v=${BUILD_V}"></script>
 </body>
 </html>
 `;

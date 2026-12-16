@@ -10,7 +10,7 @@ export default {
     short: "TR",
     language: "Dil",
     brandBar: "TBG LOJİSTİK · Yalova",
-    hours: "Hafta içi operasyon",
+    hours: "7/24 operasyon",
     quote: "Teklif Al",
     menuOpen: "Menüyü aç",
     menuClose: "Menüyü kapat",

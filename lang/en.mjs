@@ -10,7 +10,7 @@ export default {
     short: "EN",
     language: "Language",
     brandBar: "TBG LOJISTIK · Yalova",
-    hours: "Weekday operations",
+    hours: "24/7 operations",
     quote: "Get a quote",
     menuOpen: "Open menu",
     menuClose: "Close menu",

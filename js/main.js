@@ -38,11 +38,12 @@
     setTimeout(() => { location.href = link.href; }, 420);
   });
 
-  window.addEventListener("pageshow", (event) => {
-    if (!event.persisted) return;
+  const resetLeaving = () => {
     document.body.classList.remove("leaving");
     document.querySelectorAll(".leave-truck").forEach((el) => el.remove());
-  });
+  };
+  window.addEventListener("pageshow", resetLeaving);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) resetLeaving(); });
 
   const road = document.querySelector("#road-scene");
   if (road) {

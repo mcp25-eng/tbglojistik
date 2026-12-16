@@ -10,7 +10,7 @@ export default {
     short: "中文",
     language: "语言",
     brandBar: "TBG LOJİSTİK · 亚洛瓦",
-    hours: "工作日操作",
+    hours: "全天候 24 小时运营",
     quote: "获取报价",
     menuOpen: "打开菜单",
     menuClose: "关闭菜单",
