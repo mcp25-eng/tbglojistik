@@ -232,7 +232,7 @@ export default {
       "We do not describe ourselves as a group with hundreds of offices. International legs use an agency network. Customs lodgement runs with broker partners. Storage is organised when the file needs it. The promise is as exact as the size of the file."
     ],
     how: "How we work",
-    points: ["A request is read on the same business day.", "The quote is itemised: freight apart, locals apart.", "The document list closes before loading.", "Tracking is asked with the file number."],
+    points: ["A request is read 24/7, with a same-day reply as the aim.", "The quote is itemised: freight apart, locals apart.", "The document list closes before loading.", "Tracking is asked with the file number."],
     logoAlt: "TBG Logistics logo",
     cards: [
       { h: "One counterpart", p: "The operations address does not change during the shipment." },
@@ -259,7 +259,7 @@ export default {
   },
   faqs: [
     ["What do you need for a quote?", "Cargo description, gross weight, volume and package count if you have them, place of loading, place of delivery, Incoterms and the ready date. If a measure is missing, operations writes back to complete it."],
-    ["How fast is the reply?", "Requests are read on a business day. A written quote the same day is the aim. Project cargo that needs a line confirmation can take longer, depending on equipment."],
+    ["How fast is the reply?", "Requests are read 24/7. A written quote the same day is the aim. Project cargo that needs a line confirmation can take longer, depending on equipment."],
     ["What is the difference between FCL and LCL?", "On FCL the container is for your shipment. On LCL your cargo is consolidated with other cargo. Small volume usually suits LCL. Cargo that fills a box is usually calmer as FCL."],
     ["Do you work door to door?", "Yes. When the Incoterm allows it, inland haulage is written into the quote. EXW, FCA, DAP or DDP say where that boundary sits."],
     ["Are you a customs broker?", "No. Lodgement is handled with customs-broker partners. TBG keeps the document flow and the transport plan in the same file."],

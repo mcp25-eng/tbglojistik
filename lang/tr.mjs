@@ -232,7 +232,7 @@ export default {
       "Kendimizi yüzlerce ofisi olan bir holding gibi anlatmayız. Uluslararası bacaklarda acente ağı kullanılır. Gümrük tescili, müşavir iş ortaklarıyla yürür. Depolama, ihtiyaca göre organize edilir. Söz, dosyanın büyüklüğü kadar nettir."
     ],
     how: "Nasıl çalışırız",
-    points: ["Talep aynı iş günü içinde okunur.", "Teklif kalemlidir: navlun ayrı, yerel ayrı.", "Belge listesi yüklemeden önce kapanır.", "Takip, dosya numarasıyla sorulur."],
+    points: ["Talep 7/24 okunur, aynı gün dönüş hedeflenir.", "Teklif kalemlidir: navlun ayrı, yerel ayrı.", "Belge listesi yüklemeden önce kapanır.", "Takip, dosya numarasıyla sorulur."],
     logoAlt: "TBG Logistics logosu",
     cards: [
       { h: "Tek muhatap", p: "Sevkiyat boyunca operasyon adresi değişmez." },
@@ -259,7 +259,7 @@ export default {
   },
   faqs: [
     ["Teklif için hangi bilgiler gerekir?", "Malın cinsi, brüt ağırlık, mümkünse hacim ve kap adedi, yükleme yeri, teslim yeri, Incoterms ve hazır olma tarihi. Eksik ölçü varsa operasyon tamamlamak için yazar."],
-    ["Ne kadar sürede dönüş alırım?", "Talepler iş günü içinde okunur. Aynı gün yazılı teklif hedeflenir. Hat teyidi gerektiren proje yüklerinde süre, ekipman uygunluğuna bağlı olarak uzayabilir."],
+    ["Ne kadar sürede dönüş alırım?", "Talepler 7/24 okunur. Aynı gün yazılı teklif hedeflenir. Hat teyidi gerektiren proje yüklerinde süre, ekipman uygunluğuna bağlı olarak uzayabilir."],
     ["FCL ve LCL farkı nedir?", "FCL’de konteyner sevkiyatınıza ayrılır. LCL’de yükünüz başka yüklerle konsolide edilir. Küçük hacimde LCL, konteyneri dolduran yükte FCL çoğu zaman daha düzenlidir."],
     ["Kapıdan kapıya çalışıyor musunuz?", "Evet, teslim şekli uygunsa iç taşıma teklife yazılır. EXW, FCA, DAP veya DDP gibi terimler bu sınırın neresi olduğunu belirler."],
     ["Gümrük müşaviri misiniz?", "Hayır. Tescil işlemleri gümrük müşavirliği iş ortaklarıyla yürütülür. TBG, belge akışını ve taşıma planını aynı dosyada tutar."],

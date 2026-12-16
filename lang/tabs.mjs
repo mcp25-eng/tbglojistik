@@ -581,7 +581,7 @@ function quotePage(t) {
     email: t("E-posta", "Email", "电子邮箱"),
     send: t("Talebi gönder", "Send the request", "发送询价"),
     successTitle: t("Talep alındı.", "Request received.", "已收到询价。"),
-    successText: t("Talep operation@tbglojistik.com adresine iletildi. İş günü içinde yazılı dönüş yapılır.", "The request was sent to operation@tbglojistik.com. We reply in writing on a business day.", "询价已发到 operation@tbglojistik.com。我们会在工作日书面回复。")
+    successText: t("Talep operation@tbglojistik.com adresine iletildi. 7/24 takip edilir, yazılı dönüş yapılır.", "The request was sent to operation@tbglojistik.com. It is monitored 24/7 and we reply in writing.", "询价已发到 operation@tbglojistik.com。我们全天候关注，并会书面回复。")
   };
 }
 
